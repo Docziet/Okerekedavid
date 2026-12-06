@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    /* Extracted Personal Brand Tokens */
+    --brand-blue-electric: #0088ff;
+    --brand-blue-cobalt: #1d4ed8;
+    --brand-sky-cyan: #0284c7;
+    --brand-violet: #6d28d9;
+    --brand-violet-bright: #7c3aed;
+    --brand-ice-blue: #a5c4ff;
+    --brand-obsidian: #050914;
+    --brand-charcoal: #1e2430;
+    --brand-gradient-primary: linear-gradient(115deg, #0088ff 0%, #1d4ed8 48%, #7c3aed 100%);
+    --brand-gradient-app-icon: linear-gradient(135deg, #060b1e 0%, #0f2768 48%, #5b21b6 100%);
+    --brand-glow-blue: 0 0 28px rgba(0, 136, 255, 0.22);
+    --brand-glow-violet: 0 0 32px rgba(124, 58, 237, 0.2);
+    --brand-radius-card: 16px;
+    --brand-radius-control: 10px;
+    --brand-border-subtle: rgba(15, 23, 42, 0.12);
+
+    --canvas-bg: #f4f6fb;
+    --surface-bg: #ffffff;
+    --surface-muted: #eaeff7;
+    --ink-primary: #0b1120;
+    --ink-secondary: #475569;
+    --accent-cobalt: var(--brand-blue-cobalt);
+    --accent-cyan: var(--brand-sky-cyan);
+    --accent-violet: var(--brand-violet);
+  }
+
+  .dark {
+    --brand-blue-electric: #0094ff;
+    --brand-blue-cobalt: #3b82f6;
+    --brand-sky-cyan: #38bdf8;
+    --brand-violet: #8b5cf6;
+    --brand-violet-bright: #9333ea;
+    --brand-border-subtle: rgba(148, 163, 184, 0.18);
+
+    --canvas-bg: #050914;
+    --surface-bg: #0b1222;
+    --surface-muted: #10192e;
+    --ink-primary: #f1f5f9;
+    --ink-secondary: #94a3b8;
+    --accent-cobalt: var(--brand-blue-cobalt);
+    --accent-cyan: var(--brand-sky-cyan);
+    --accent-violet: var(--brand-violet);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--canvas-bg);
+    color: var(--ink-primary);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Precision architectural grid */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(29, 78, 216, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 216, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.075) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Fine calibration dots for device stages */
+.bg-tech-dots {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.dark .bg-tech-dots {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Subtle horizontal monograph rule texture */
+.bg-paper-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    rgba(29, 78, 216, 0.038) 36px
+  );
+}
+
+.dark .bg-paper-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    rgba(148, 163, 184, 0.04) 36px
+  );
+}
+
+/* Restrained atmospheric radial depth */
+.bg-ai-atmosphere {
+  background-image:
+    radial-gradient(ellipse 65% 50% at 75% 0%, rgba(29, 78, 216, 0.09), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 15% 20%, rgba(2, 132, 199, 0.065), transparent 65%);
+}
+
+.dark .bg-ai-atmosphere {
+  background-image:
+    radial-gradient(ellipse 65% 50% at 75% 0%, rgba(37, 99, 235, 0.19), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 15% 20%, rgba(56, 189, 248, 0.11), transparent 65%);
+}
+
+/* Signature editorial aurora sheen */
+.bg-ai-aurora {
+  background-image:
+    radial-gradient(ellipse 70% 55% at 80% 10%, rgba(29, 78, 216, 0.12), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 10% 90%, rgba(109, 40, 217, 0.08), transparent 60%);
+}
+
+.dark .bg-ai-aurora {
+  background-image:
+    radial-gradient(ellipse 70% 55% at 80% 10%, rgba(59, 130, 246, 0.22), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 10% 90%, rgba(139, 92, 246, 0.15), transparent 60%);
+}
+
+/* Subtle fine SVG fractal grain (GPU safe) */
+.bg-editorial-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Optical compensation for dark surfaces */
+.dark p,
+.dark li {
+  letter-spacing: 0.008em;
+}
+
+/* Ambient keyframes (transform-only) */
+@keyframes editorial-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes slow-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slow-orbit-reverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes float-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-editorial-marquee {
+  animation: editorial-marquee 40s linear infinite;
+}
+
+.marquee-pause:hover .animate-editorial-marquee {
+  animation-play-state: paused;
+}
+
+.animate-slow-orbit {
+  animation: slow-orbit 54s linear infinite;
+}
+
+.animate-slow-orbit-reverse {
+  animation: slow-orbit-reverse 72s linear infinite;
+}
+
+.animate-float-drift {
+  animation: float-drift 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-editorial-marquee,
+  .animate-slow-orbit,
+  .animate-slow-orbit-reverse,
+  .animate-float-drift {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Print / Save-as-PDF styles for ATS & Visual CV Studio */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111315 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-cv,
+  .print-only-report {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #111315 !important;
+  }
+}

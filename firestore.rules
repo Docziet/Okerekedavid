@@ -1,0 +1,548 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'docziet@gmail.com' ||
+        request.auth.token.email == 'jambyte.app@gmail.com'
+      );
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedEmail() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidPortfolioProject(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'portfolioSection', 'category', 'status',
+          'publishState', 'featured', 'summary', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'subtitle', 'portfolioSection', 'category', 'status',
+          'publishState', 'featured', 'order', 'year', 'role', 'summary', 'liveUrl',
+          'secondaryUrl', 'prototypeUrl', 'videoUrl', 'repoUrl', 'layoutStyle',
+          'technologies', 'gallery', 'caseStudy', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isBoundedString(data.title, 1, 180)
+        && data.portfolioSection in ['live', 'under-development', 'business-infra', 'ux-prototype', 'concept']
+        && isBoundedString(data.category, 1, 120)
+        && data.status in ['Live', 'In Development', 'Prototype', 'Research Completed', 'Concept']
+        && data.publishState in ['published', 'draft']
+        && data.featured is bool
+        && (!('order' in data) || ((data.order is int || data.order is float) && data.order >= -1000 && data.order <= 10000))
+        && isBoundedString(data.summary, 1, 1200)
+        && isBoundedString(data.authorUid, 1, 128)
+        && (!('subtitle' in data) || isBoundedString(data.subtitle, 0, 300))
+        && (!('year' in data) || isBoundedString(data.year, 0, 40))
+        && (!('role' in data) || isBoundedString(data.role, 0, 200))
+        && (!('liveUrl' in data) || isBoundedString(data.liveUrl, 0, 500))
+        && (!('secondaryUrl' in data) || isBoundedString(data.secondaryUrl, 0, 500))
+        && (!('prototypeUrl' in data) || isBoundedString(data.prototypeUrl, 0, 500))
+        && (!('videoUrl' in data) || isBoundedString(data.videoUrl, 0, 500))
+        && (!('repoUrl' in data) || isBoundedString(data.repoUrl, 0, 500))
+        && (!('layoutStyle' in data) || data.layoutStyle in ['hero-split', 'laptop-mobile', 'before-after', 'editorial-gallery'])
+        && (!('technologies' in data) || (data.technologies is list && data.technologies.size() <= 20 && (data.technologies.size() == 0 || data.technologies[0] is string)))
+        && (!('gallery' in data) || (data.gallery is list && data.gallery.size() <= 20 && (data.gallery.size() == 0 || data.gallery[0] is map)))
+        && (!('caseStudy' in data) || data.caseStudy is map);
+    }
+
+    function isValidResearchItem(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'category', 'status', 'publishState',
+          'isPrivate', 'plainSummary', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'category', 'classification', 'academicInstitution',
+          'department', 'qualification', 'courseCode', 'authors', 'supervisor',
+          'lecturer', 'myContribution', 'completionDate', 'status', 'publishState',
+          'isPrivate', 'verificationTier', 'abstract', 'plainSummary',
+          'researchProblem', 'objectives', 'methodology', 'tools',
+          'keyFindings', 'contribution', 'driveUrl', 'missingFlag',
+          'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isBoundedString(data.title, 1, 300)
+        && isBoundedString(data.category, 1, 120)
+        && data.status in ['Research Completed', 'In Progress', 'Awaiting Publication', 'Draft']
+        && data.publishState in ['published', 'draft']
+        && data.isPrivate is bool
+        && isBoundedString(data.plainSummary, 1, 1500)
+        && isBoundedString(data.authorUid, 1, 128)
+        && (!('classification' in data) || isBoundedString(data.classification, 0, 160))
+        && (!('academicInstitution' in data) || isBoundedString(data.academicInstitution, 0, 200))
+        && (!('department' in data) || isBoundedString(data.department, 0, 200))
+        && (!('qualification' in data) || isBoundedString(data.qualification, 0, 180))
+        && (!('courseCode' in data) || isBoundedString(data.courseCode, 0, 40))
+        && (!('authors' in data) || isBoundedString(data.authors, 0, 300))
+        && (!('supervisor' in data) || isBoundedString(data.supervisor, 0, 200))
+        && (!('lecturer' in data) || isBoundedString(data.lecturer, 0, 200))
+        && (!('myContribution' in data) || isBoundedString(data.myContribution, 0, 800))
+        && (!('completionDate' in data) || isBoundedString(data.completionDate, 0, 80))
+        && (!('verificationTier' in data) || isBoundedString(data.verificationTier, 0, 80))
+        && (!('abstract' in data) || isBoundedString(data.abstract, 0, 4000))
+        && (!('researchProblem' in data) || isBoundedString(data.researchProblem, 0, 2000))
+        && (!('methodology' in data) || isBoundedString(data.methodology, 0, 2500))
+        && (!('contribution' in data) || isBoundedString(data.contribution, 0, 2000))
+        && (!('driveUrl' in data) || isBoundedString(data.driveUrl, 0, 500))
+        && (!('missingFlag' in data) || isBoundedString(data.missingFlag, 0, 300))
+        && (!('objectives' in data) || (data.objectives is list && data.objectives.size() <= 15 && (data.objectives.size() == 0 || data.objectives[0] is string)))
+        && (!('tools' in data) || (data.tools is list && data.tools.size() <= 20 && (data.tools.size() == 0 || data.tools[0] is string)))
+        && (!('keyFindings' in data) || (data.keyFindings is list && data.keyFindings.size() <= 15 && (data.keyFindings.size() == 0 || data.keyFindings[0] is string)));
+    }
+
+    function isValidCertificationItem(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'issuer', 'status', 'domain',
+          'publishState', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'issuer', 'year', 'status', 'domain',
+          'publishState', 'imageUrl', 'credentialUrl', 'description',
+          'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isBoundedString(data.title, 1, 240)
+        && isBoundedString(data.issuer, 1, 160)
+        && data.status in ['Completed', 'In Progress']
+        && data.domain in ['AI & Data', 'Design & Product', 'Software & Web', 'Systems & Security']
+        && data.publishState in ['published', 'draft']
+        && isBoundedString(data.authorUid, 1, 128)
+        && (!('year' in data) || isBoundedString(data.year, 0, 60))
+        && (!('imageUrl' in data) || isBoundedString(data.imageUrl, 0, 500))
+        && (!('credentialUrl' in data) || isBoundedString(data.credentialUrl, 0, 500))
+        && (!('description' in data) || isBoundedString(data.description, 0, 800));
+    }
+
+    function isValidPortfolioProfile(data) {
+      return data.keys().hasAll(['fullName', 'tagline', 'subheadline', 'authorUid', 'updatedAt'])
+        && data.keys().hasOnly([
+          'fullName', 'shortName', 'tagline', 'subheadline', 'bioPrimary', 'bioSecondary',
+          'location', 'availability', 'email', 'phone', 'secondaryPhone',
+          'aboutFigureCaption', 'aboutPositioningNote', 'portraitImages',
+          'portraitTransitionSeconds', 'links', 'verifiedMetrics',
+          'careerTracks', 'faithQuotes', 'sectionVisibility', 'emailjsConfig',
+          'authorUid', 'updatedAt'
+        ])
+        && isBoundedString(data.fullName, 1, 160)
+        && isBoundedString(data.tagline, 1, 300)
+        && isBoundedString(data.subheadline, 1, 800)
+        && isBoundedString(data.authorUid, 1, 128)
+        && (!('shortName' in data) || isBoundedString(data.shortName, 0, 100))
+        && (!('bioPrimary' in data) || isBoundedString(data.bioPrimary, 0, 2500))
+        && (!('bioSecondary' in data) || isBoundedString(data.bioSecondary, 0, 2500))
+        && (!('location' in data) || isBoundedString(data.location, 0, 160))
+        && (!('availability' in data) || isBoundedString(data.availability, 0, 400))
+        && (!('email' in data) || isBoundedString(data.email, 0, 160))
+        && (!('phone' in data) || isBoundedString(data.phone, 0, 60))
+        && (!('secondaryPhone' in data) || isBoundedString(data.secondaryPhone, 0, 60))
+        && (!('aboutFigureCaption' in data) || isBoundedString(data.aboutFigureCaption, 0, 300))
+        && (!('aboutPositioningNote' in data) || isBoundedString(data.aboutPositioningNote, 0, 1200))
+        && (!('portraitImages' in data) || (data.portraitImages is list && data.portraitImages.size() <= 16 && (data.portraitImages.size() == 0 || data.portraitImages[0] is map)))
+        && (!('portraitTransitionSeconds' in data) || ((data.portraitTransitionSeconds is int || data.portraitTransitionSeconds is float) && data.portraitTransitionSeconds >= 2 && data.portraitTransitionSeconds <= 30))
+        && (!('links' in data) || (data.links is map && data.links.keys().size() <= 16))
+        && (!('verifiedMetrics' in data) || (data.verifiedMetrics is list && data.verifiedMetrics.size() <= 12 && (data.verifiedMetrics.size() == 0 || data.verifiedMetrics[0] is map)))
+        && (!('careerTracks' in data) || (data.careerTracks is list && data.careerTracks.size() <= 8 && (data.careerTracks.size() == 0 || data.careerTracks[0] is map)))
+        && (!('faithQuotes' in data) || (data.faithQuotes is map && data.faithQuotes.keys().size() <= 6))
+        && (!('sectionVisibility' in data) || (data.sectionVisibility is map && data.sectionVisibility.keys().size() <= 16))
+        && (!('emailjsConfig' in data) || (data.emailjsConfig is map && data.emailjsConfig.keys().size() <= 6));
+    }
+
+    function isValidPortfolioInsight(data) {
+      return data.keys().hasAll(['id', 'title', 'kind', 'publishState', 'body', 'authorUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'title', 'kind', 'publishState', 'summary', 'body', 'tags',
+          'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isBoundedString(data.title, 1, 240)
+        && data.kind in ['Article', 'Project Update', 'LinkedIn Draft', 'AI Review']
+        && data.publishState in ['published', 'draft']
+        && isBoundedString(data.body, 1, 8000)
+        && isBoundedString(data.authorUid, 1, 128)
+        && (!('summary' in data) || isBoundedString(data.summary, 0, 600))
+        && (!('tags' in data) || (data.tags is list && data.tags.size() <= 12 && (data.tags.size() == 0 || data.tags[0] is string)));
+    }
+
+    function isValidPortfolioEntry(data) {
+      return data.keys().hasAll([
+          'id', 'kind', 'order', 'publishState', 'data', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'kind', 'order', 'publishState', 'data', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.kind in [
+          'experience', 'skill_group', 'education', 'achievement',
+          'testimonial', 'compact_project', 'roadmap', 'audit', 'leadership_impact'
+        ]
+        && (data.order is int || data.order is float)
+        && data.order >= -1000 && data.order <= 10000
+        && data.publishState in ['published', 'draft']
+        && data.data is map
+        && data.data.keys().size() <= 40
+        && isBoundedString(data.authorUid, 1, 128);
+    }
+
+    function isValidPortfolioTombstone(data) {
+      return data.keys().hasAll([
+          'id', 'entityKind', 'targetId', 'active', 'authorUid', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'entityKind', 'targetId', 'active', 'authorUid', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.entityKind in [
+          'project', 'research', 'certification', 'insight',
+          'experience', 'skill_group', 'education', 'achievement',
+          'testimonial', 'compact_project', 'roadmap', 'audit', 'leadership_impact'
+        ]
+        && isValidId(data.targetId)
+        && data.active == true
+        && data.authorUid == request.auth.uid;
+    }
+
+    function isValidAdminAccount(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'role', 'createdAt'])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && (data.email == 'docziet@gmail.com' || data.email == 'jambyte.app@gmail.com')
+        && data.role == 'admin';
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll([
+          'id', 'senderName', 'senderEmail', 'message',
+          'status', 'emailForwardStatus', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'senderName', 'senderEmail', 'subject', 'message',
+          'status', 'emailForwardStatus', 'emailForwardError',
+          'adminNotes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isBoundedString(data.senderName, 1, 120)
+        && isBoundedString(data.senderEmail, 3, 160)
+        && data.senderEmail.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && (!('subject' in data) || isBoundedString(data.subject, 0, 180))
+        && isBoundedString(data.message, 5, 4000)
+        && data.status in ['new', 'read', 'replied', 'archived']
+        && data.emailForwardStatus in ['sent', 'failed', 'skipped']
+        && (!('emailForwardError' in data) || isBoundedString(data.emailForwardError, 0, 300))
+        && (!('adminNotes' in data) || isBoundedString(data.adminNotes, 0, 1500));
+    }
+
+    function isValidPathfinderCatalog(data) {
+      return data.keys().hasAll([
+          'courses', 'careers', 'questions', 'knowledgeSources', 'learningResources',
+          'authorUid', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'courses', 'careers', 'questions', 'knowledgeSources', 'learningResources',
+          'authorUid', 'updatedAt'
+        ])
+        && data.courses is list && data.courses.size() <= 120
+        && data.careers is list && data.careers.size() <= 120
+        && data.questions is list && data.questions.size() <= 120
+        && data.knowledgeSources is list && data.knowledgeSources.size() <= 80
+        && data.learningResources is list && data.learningResources.size() <= 160
+        && isBoundedString(data.authorUid, 1, 128)
+        && isBoundedString(data.updatedAt, 4, 80);
+    }
+
+    function isValidPathfinderEvent(data) {
+      return data.keys().hasAll([
+          'id', 'pathway', 'eventType', 'recommendedIds', 'topDomain', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'pathway', 'eventType', 'recommendedIds', 'topDomain',
+          'rating', 'comment', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.pathway in ['academic', 'technology']
+        && data.eventType in ['started', 'completed', 'report_exported', 'feedback']
+        && data.recommendedIds is list
+        && data.recommendedIds.size() <= 6
+        && (data.recommendedIds.size() == 0 || data.recommendedIds[0] is string)
+        && isBoundedString(data.topDomain, 1, 120)
+        && (!('rating' in data) || (data.rating is int && data.rating >= 1 && data.rating <= 5))
+        && (!('comment' in data) || isBoundedString(data.comment, 0, 500));
+    }
+
+    // Startup connection check document
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Portfolio projects & UX case studies
+    match /portfolio_projects/{projectId} {
+      allow get: if isValidId(projectId) && (existing().publishState == 'published' || isAdmin());
+      allow list: if resource.data.publishState == 'published' || isBootstrappedAdmin();
+      allow create: if isAdmin()
+        && isValidId(projectId)
+        && incoming().id == projectId
+        && incoming().authorUid == request.auth.uid
+        && isValidPortfolioProject(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(projectId)
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isValidPortfolioProject(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'subtitle', 'portfolioSection', 'category', 'status',
+          'publishState', 'featured', 'order', 'year', 'role', 'summary', 'liveUrl',
+          'secondaryUrl', 'prototypeUrl', 'videoUrl', 'repoUrl', 'layoutStyle',
+          'technologies', 'gallery', 'caseStudy', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    // Academic research & publications
+    match /research_items/{researchId} {
+      allow get: if isValidId(researchId) && ((existing().publishState == 'published' && existing().isPrivate == false) || isAdmin());
+      allow list: if (resource.data.publishState == 'published' && resource.data.isPrivate == false) || isBootstrappedAdmin();
+      allow create: if isAdmin()
+        && isValidId(researchId)
+        && incoming().id == researchId
+        && incoming().authorUid == request.auth.uid
+        && isValidResearchItem(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(researchId)
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isValidResearchItem(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'classification', 'academicInstitution', 'department',
+          'qualification', 'courseCode', 'authors', 'supervisor', 'lecturer',
+          'myContribution', 'completionDate', 'status', 'publishState', 'isPrivate',
+          'verificationTier', 'abstract', 'plainSummary', 'researchProblem',
+          'objectives', 'methodology', 'tools', 'keyFindings', 'contribution',
+          'driveUrl', 'missingFlag', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(researchId);
+    }
+
+    // Portfolio certifications
+    match /portfolio_certifications/{certId} {
+      allow get: if isValidId(certId) && (existing().publishState == 'published' || isAdmin());
+      allow list: if resource.data.publishState == 'published' || isBootstrappedAdmin();
+      allow create: if isAdmin()
+        && isValidId(certId)
+        && incoming().id == certId
+        && incoming().authorUid == request.auth.uid
+        && isValidCertificationItem(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(certId)
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isValidCertificationItem(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'issuer', 'year', 'status', 'domain', 'publishState',
+          'imageUrl', 'credentialUrl', 'description', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(certId);
+    }
+
+    // Editable portfolio profile (public read on 'main')
+    match /portfolio_profile/{profileId} {
+      allow get: if profileId == 'main';
+      allow list: if false;
+      allow create: if isAdmin()
+        && profileId == 'main'
+        && incoming().authorUid == request.auth.uid
+        && isValidPortfolioProfile(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && profileId == 'main'
+        && incoming().authorUid == existing().authorUid
+        && incoming().updatedAt == request.time
+        && isValidPortfolioProfile(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName', 'shortName', 'tagline', 'subheadline', 'bioPrimary', 'bioSecondary',
+          'location', 'availability', 'email', 'phone', 'secondaryPhone',
+          'aboutFigureCaption', 'aboutPositioningNote', 'portraitImages',
+          'portraitTransitionSeconds', 'links', 'verifiedMetrics',
+          'careerTracks', 'faithQuotes', 'sectionVisibility', 'emailjsConfig', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Insights, project updates & LinkedIn drafts
+    match /ai_insights/{insightId} {
+      allow get: if isValidId(insightId) && (existing().publishState == 'published' || isAdmin());
+      allow list: if resource.data.publishState == 'published' || isBootstrappedAdmin();
+      allow create: if isAdmin()
+        && isValidId(insightId)
+        && incoming().id == insightId
+        && incoming().authorUid == request.auth.uid
+        && isValidPortfolioInsight(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(insightId)
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isValidPortfolioInsight(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'kind', 'publishState', 'summary', 'body', 'tags', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(insightId);
+    }
+
+    // Polymorphic portfolio section entries (experience, skills, education, achievements, testimonials, compact projects, roadmap, audit)
+    match /portfolio_entries/{entryId} {
+      allow get: if isValidId(entryId) && (existing().publishState == 'published' || isAdmin());
+      allow list: if resource.data.publishState == 'published' || isBootstrappedAdmin();
+      allow create: if isAdmin()
+        && isValidId(entryId)
+        && incoming().id == entryId
+        && incoming().authorUid == request.auth.uid
+        && isValidPortfolioEntry(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(entryId)
+        && incoming().id == existing().id
+        && incoming().kind == existing().kind
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isValidPortfolioEntry(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'order', 'publishState', 'data', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(entryId);
+    }
+
+    // Persistent deletion markers (tombstones) for built-in default items
+    match /portfolio_tombstones/{tombstoneId} {
+      allow get: if isValidId(tombstoneId) && (existing().active == true || isAdmin());
+      allow list: if resource.data.active == true || isBootstrappedAdmin();
+      allow create: if isAdmin()
+        && isValidId(tombstoneId)
+        && incoming().id == tombstoneId
+        && isValidPortfolioTombstone(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(tombstoneId);
+    }
+
+    // Bootstrapped admin account registry
+    match /admins/{userId} {
+      allow get: if isSignedIn() && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isBootstrappedAdmin()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidAdminAccount(incoming(), userId)
+        && incoming().createdAt == request.time;
+      allow update: if isBootstrappedAdmin()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && isValidAdminAccount(incoming(), userId);
+      allow delete: if false;
+    }
+
+    // Public visitor contact inquiries (strictly isolated PII: admin-only read/manage, validated public create)
+    match /contact_messages/{messageId} {
+      allow get: if isAdmin() && isValidId(messageId);
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(messageId)
+        && incoming().id == messageId
+        && incoming().status == 'new'
+        && (!('adminNotes' in incoming()) || incoming().adminNotes == '')
+        && isValidContactMessage(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(messageId)
+        && incoming().id == existing().id
+        && incoming().senderName == existing().senderName
+        && incoming().senderEmail == existing().senderEmail
+        && incoming().message == existing().message
+        && incoming().emailForwardStatus == existing().emailForwardStatus
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isValidContactMessage(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(messageId);
+    }
+
+    // Pathfinder AI CMS catalog (public read on 'catalog', admin-only write)
+    match /pathfinder_config/{configId} {
+      allow get: if configId == 'catalog';
+      allow list: if false;
+      allow create: if isAdmin()
+        && configId == 'catalog'
+        && incoming().authorUid == request.auth.uid
+        && isValidPathfinderCatalog(incoming());
+      allow update: if isAdmin()
+        && configId == 'catalog'
+        && incoming().authorUid == existing().authorUid
+        && isValidPathfinderCatalog(incoming());
+      allow delete: if false;
+    }
+
+    // Privacy-safe aggregated Pathfinder AI telemetry (NO individual PII or raw student answers; admin-only read)
+    match /pathfinder_events/{eventId} {
+      allow get: if isAdmin() && isValidId(eventId);
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(eventId)
+        && incoming().id == eventId
+        && isValidPathfinderEvent(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(eventId);
+    }
+  }
+}

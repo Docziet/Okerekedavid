@@ -1,0 +1,1034 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+# PATHFINDER AI — INTEGRATED INTO THE DAVID OKEREKE PORTFOLIO
+
+## 1. PROJECT OVERVIEW
+
+### Product Name
+Pathfinder AI
+
+### Parent Platform
+David Okereke — Personal Portfolio
+
+### Product Category
+AI-powered Academic, Career Discovery and Guidance Platform.
+
+### Product Vision
+
+Build an intelligent, interactive guidance experience that helps people make better-informed decisions about their education, professional direction and future careers.
+
+Pathfinder AI should help users discover:
+
+1. Which university course is suitable for their interests, abilities, academic strengths and circumstances.
+2. Which technology career aligns with their interests, strengths, values and professional aspirations.
+3. What skills they need to develop.
+4. What learning opportunities and career pathways are available.
+5. What practical steps they should take next.
+
+The product must serve two primary audiences:
+
+- Secondary school students, JAMB candidates and prospective university students.
+- University students, graduates, aspiring technology professionals and people transitioning into technology.
+
+This must be integrated into the existing portfolio. Do not create a separate standalone application unless the existing architecture makes integration technically impossible.
+
+---
+
+# 2. INTEGRATION INTO THE EXISTING PORTFOLIO
+
+Pathfinder AI should become a major feature of the existing portfolio.
+
+### Navigation
+
+Add a navigation item:
+
+**Pathfinder AI**
+
+Recommended navigation:
+
+- Home
+- About
+- Skills
+- Projects
+- Experience
+- Research
+- Leadership & Community
+- Pathfinder AI
+- Contact
+
+On the homepage, create a prominent section introducing Pathfinder AI.
+
+Suggested headline:
+
+**Your future deserves a better direction.**
+
+Supporting text:
+
+Not sure what to study or which career to pursue? Pathfinder AI helps you discover possible directions through guided assessments, evidence-based recommendations and personalised action plans.
+
+Primary CTA: Discover Your Path
+
+Secondary CTA: Explore How It Works
+
+### Dedicated Route
+
+Create a dedicated route:
+
+`/pathfinder`
+
+Suggested subroutes:
+
+- `/pathfinder` — Landing page.
+- `/pathfinder/academic` — University course discovery.
+- `/pathfinder/technology` — Technology career discovery.
+- `/pathfinder/assessment` — Assessment experience.
+- `/pathfinder/results` — Recommendation results.
+- `/pathfinder/roadmap` — Personalised action plan.
+
+Adapt these routes to the existing framework and routing conventions.
+
+### Branding
+
+Use the existing David Okereke brand identity:
+
+- Futuristic and sophisticated.
+- Deep navy and dark backgrounds.
+- Electric blue and violet accents.
+- Refined gradients.
+- Premium typography.
+- Clean layered interfaces.
+- Subtle motion and transitions.
+- Distinctive geometric visual elements.
+
+Pathfinder AI can have its own supporting visual identity, but it must remain recognisably part of the David Okereke portfolio.
+
+Use the existing DO logo and brand tokens where appropriate.
+
+---
+
+# 3. USER JOURNEYS
+
+The experience should start with one simple question:
+
+**What would you like help discovering?**
+
+Display two visually distinct pathways.
+
+## PATHWAY A: ACADEMIC COURSE DISCOVERY
+
+Target audience:
+
+- Secondary school students.
+- SS3 students.
+- JAMB/UTME candidates.
+- Students considering university admission.
+- Students considering changing their course of study.
+
+Suggested title:
+
+**Find the course that fits you.**
+
+Description:
+
+Discover university courses that align with your interests, academic strengths, values and future ambitions.
+
+CTA: Find My University Course
+
+### Step 1: Basic Profile
+
+Collect:
+
+- Current education level.
+- Country.
+- State or region.
+- Age range (optional).
+- Current academic class or qualification.
+- Intended admission year.
+- Preferred study location.
+- Preferred institution type, if applicable.
+
+For Nigerian users, support:
+
+- WAEC.
+- NECO.
+- NABTEB.
+- JAMB/UTME.
+- Direct Entry.
+- University transfer.
+
+Do not make unnecessary personal information compulsory.
+
+### Step 2: Academic Strengths
+
+Understand subjects the student performs well in.
+
+Subject options:
+
+- Mathematics.
+- English Language.
+- Physics.
+- Chemistry.
+- Biology.
+- Further Mathematics.
+- Economics.
+- Government.
+- Geography.
+- Literature.
+- Accounting.
+- Computer Studies.
+- Agricultural Science.
+- Other relevant subjects.
+
+Allow users to indicate:
+
+- Strong subjects.
+- Average subjects.
+- Subjects they struggle with.
+- Subjects they enjoy.
+
+Do not assume that enjoying a subject means being academically strong in it.
+
+### Step 3: Interest Discovery
+
+Use structured questions to identify the student's interests.
+
+Examples:
+
+1. What activities do you naturally enjoy?
+2. Do you prefer solving problems or creating things?
+3. Do you enjoy working with people?
+4. Are you interested in science and technology?
+5. Do you enjoy understanding how systems work?
+6. Would you prefer practical work, research or communication?
+7. What types of problems would you like to solve?
+
+Use Holland's RIASEC framework to help classify vocational interests:
+
+- Realistic.
+- Investigative.
+- Artistic.
+- Social.
+- Enterprising.
+- Conventional.
+
+Do not expose users to unnecessarily technical psychological terminology.
+
+### Step 4: Personal Values and Ikigai Reflection
+
+Incorporate Ikigai as a guided reflection framework.
+
+Explore four dimensions:
+
+1. What do you love?
+2. What are you good at?
+3. What problems would you like to solve?
+4. What kind of work or opportunities could sustain you financially?
+
+Important: Ikigai is a reflective framework, not a scientifically validated aptitude test. Do not present it as a diagnostic or predictive instrument.
+
+### Step 5: Personal Circumstances
+
+Understand constraints that could affect educational decisions.
+
+Examples:
+
+- Preferred study location.
+- Financial considerations.
+- Willingness to relocate.
+- Preferred institution type.
+- Interest in scholarships.
+- Family or accessibility considerations, where voluntarily supplied.
+
+Do not allow financial constraints to automatically exclude a student from ambitious courses.
+
+### Step 6: Course Recommendation
+
+Generate a ranked shortlist of suitable university courses.
+
+For every recommendation, display:
+
+- Course name.
+- Why it matches the student.
+- Relevant academic strengths.
+- Relevant interests.
+- Subject requirements.
+- Possible challenges.
+- Related career opportunities.
+- Alternative courses.
+- Official sources for verification.
+
+Potential courses include:
+
+- Computer Science.
+- Software Engineering.
+- Information Technology.
+- Cybersecurity.
+- Data Science.
+- Electrical and Electronics Engineering.
+- Mechanical Engineering.
+- Medicine and Surgery.
+- Nursing.
+- Pharmacy.
+- Law.
+- Accounting.
+- Economics.
+- Architecture.
+- Mass Communication.
+- Statistics.
+- Mathematics.
+- Agricultural Science.
+- Other recognised programmes.
+
+Do not restrict recommendations to technology.
+
+A student interested in technology should not automatically be recommended Computer Science. Equally, a student who is strong in Mathematics should not automatically be directed into engineering.
+
+### Step 7: Nigerian Admission Compatibility
+
+For Nigerian students, introduce a dedicated admission compatibility section.
+
+Check:
+
+- JAMB subject combinations.
+- O'Level subject requirements.
+- Required credits.
+- Institution-specific admission requirements.
+- Course availability.
+- Relevant Direct Entry requirements where applicable.
+
+Use official sources, prioritising:
+
+- JAMB.
+- JAMB IBASS where applicable.
+- Official university admission portals.
+- Official departmental admission information.
+
+Requirements must be associated with their source and last verification date.
+
+Never fabricate admission requirements.
+
+If information cannot be verified, label it clearly as requiring confirmation.
+
+Allow students to select specific institutions to compare.
+
+---
+
+## PATHWAY B: TECHNOLOGY CAREER DISCOVERY
+
+Target audience:
+
+- Secondary school graduates.
+- University students.
+- Recent graduates.
+- Career changers.
+- People interested in entering technology.
+
+Suggested title:
+
+**Discover your place in technology.**
+
+Description:
+
+Technology is bigger than coding. Discover the career paths that align with your interests, abilities and ambitions.
+
+CTA: Discover My Tech Career
+
+### Step 1: Current Background
+
+Ask:
+
+- Current education level.
+- Academic or professional background.
+- Existing technology experience.
+- Previous courses or training.
+- Whether the user has tried programming.
+- Current employment status.
+- Whether they are completely new to technology.
+
+### Step 2: Technology Interest Assessment
+
+Explore interest across different areas.
+
+Career categories must include:
+
+**Software Development**
+- Frontend Development.
+- Backend Development.
+- Full-stack Development.
+- Mobile Development.
+- Software Engineering.
+
+**Artificial Intelligence and Data**
+- AI Engineering.
+- Machine Learning Engineering.
+- Data Science.
+- Data Analysis.
+- Data Engineering.
+
+**Infrastructure and Security**
+- Cloud Engineering.
+- DevOps Engineering.
+- Cybersecurity.
+- Network Engineering.
+- Systems Administration.
+
+**Design and Product**
+- UI/UX Design.
+- Product Design.
+- Product Management.
+- Business Analysis.
+
+**Other Technology Paths**
+- Technical Writing.
+- Quality Assurance.
+- Technical Support.
+- IT Consulting.
+- Solutions Architecture.
+
+Allow the list to be extended from the admin dashboard.
+
+### Step 3: Ability and Work-Style Assessment
+
+Explore:
+
+- Logical reasoning.
+- Analytical thinking.
+- Creativity.
+- Communication.
+- Mathematics.
+- Problem-solving.
+- Attention to detail.
+- Visual thinking.
+- Collaboration.
+- Independent learning.
+
+Use scenario-based questions where useful.
+
+Examples:
+
+- Would you enjoy designing how users interact with an application?
+- Would you rather investigate why a system is failing?
+- Would you enjoy finding patterns in large datasets?
+- Would you enjoy building an intelligent system that learns from data?
+- Would you prefer coordinating a team to deliver a product?
+
+Avoid simplistic questions that assign careers based on one answer.
+
+### Step 4: Career Recommendation
+
+Recommend up to five relevant technology career paths.
+
+Each recommendation should contain:
+
+- Career title.
+- Explanation of the role.
+- Why it may suit the user.
+- Relevant interests and strengths.
+- Required foundational knowledge.
+- Important technical skills.
+- Typical tools and technologies.
+- Beginner projects to attempt.
+- Learning difficulty and likely learning curve.
+- Potential career progression.
+- Related roles.
+- Areas the user may need to improve.
+
+Distinguish between a good current match and a career that may require significant additional development.
+
+### Step 5: Personalised Learning Roadmap
+
+Generate a realistic learning roadmap.
+
+Example:
+
+**Recommended path: Frontend Development**
+
+Phase 1: Foundations
+- HTML.
+- CSS.
+- JavaScript.
+- Web fundamentals.
+
+Phase 2: Modern Development
+- Git and GitHub.
+- React.
+- Responsive design.
+- API integration.
+
+Phase 3: Practical Projects
+- Build a portfolio.
+- Build a dashboard.
+- Build an interactive application.
+
+Phase 4: Professional Readiness
+- Portfolio improvement.
+- GitHub projects.
+- Technical interview preparation.
+- CV and LinkedIn improvement.
+
+Include milestones, learning resources and suggested practice activities.
+
+The roadmap must adapt to the user's background, available time and current skill level.
+
+Do not promise that a user will become job-ready within an arbitrary number of weeks or months.
+
+---
+
+# 4. ASSESSMENT AND RECOMMENDATION ENGINE
+
+This is the most important part of Pathfinder AI.
+
+Do not build an ordinary chatbot that asks two questions and invents a career recommendation.
+
+Build a structured assessment engine supported by AI.
+
+### Assessment Dimensions
+
+Use these dimensions:
+
+1. Interests.
+2. Demonstrated strengths.
+3. Academic compatibility.
+4. Values and motivation.
+5. Preferred working style.
+6. Personal circumstances.
+7. Career and educational opportunities.
+
+### Recommendation Logic
+
+Use a transparent scoring framework that combines structured assessment data with AI-generated explanations.
+
+The recommendation engine should:
+
+- Identify patterns in the user's answers.
+- Compare answers with documented course and career requirements.
+- Identify strengths and potential gaps.
+- Produce a shortlist.
+- Explain the reasoning behind each recommendation.
+- Identify contradictory answers.
+- Ask clarifying questions where necessary.
+- Express uncertainty where evidence is insufficient.
+
+Do not let the language model invent numerical assessment results.
+
+If scores are displayed, calculate them through documented scoring rules and disclose what they mean.
+
+Avoid claiming that a fit score is a probability of success.
+
+### Assessment Quality
+
+- Avoid repetitive questions.
+- Use adaptive follow-up questions.
+- Allow users to skip nonessential questions.
+- Provide a visible progress indicator.
+- Save progress.
+- Allow users to review their answers.
+- Support restarting an assessment.
+- Explain why sensitive or personal questions are being asked.
+- Make assessments accessible and mobile-friendly.
+
+---
+
+# 5. RESULTS DASHBOARD
+
+The result page should feel like a polished personalised report, not an ordinary chat response.
+
+### Results Overview
+
+Display:
+
+- Personalised welcome.
+- Assessment summary.
+- Dominant interests.
+- Identified strengths.
+- Potential development areas.
+- Recommended courses or careers.
+
+### Recommendation Cards
+
+Each recommendation should show:
+
+- Rank.
+- Name.
+- Match category.
+- Explanation.
+- Supporting evidence.
+- Important considerations.
+- Next action.
+
+Use clear labels such as:
+
+- Strong alignment.
+- Worth exploring.
+- Alternative pathway.
+
+Avoid unsupported percentages and misleading certainty.
+
+### Detailed Exploration
+
+Allow users to expand a recommendation to explore:
+
+- Why it was recommended.
+- What the field involves.
+- Academic requirements.
+- Skills needed.
+- Career opportunities.
+- Potential challenges.
+- Related fields.
+
+### Compare Recommendations
+
+Allow users to compare up to three recommendations.
+
+For academic users, compare university courses.
+
+For technology users, compare career paths.
+
+### Personalised Action Plan
+
+Generate a practical next-step plan based on the user's recommendations.
+
+Include:
+
+- Immediate actions.
+- Subjects or skills to strengthen.
+- Learning resources.
+- Suggested projects.
+- Further research.
+- Questions to discuss with teachers, parents or career advisers.
+
+### Export
+
+Allow users to:
+
+- Download their report as PDF.
+- Print the report.
+- Copy a summary.
+- Share a report through a secure link, where supported.
+
+Make the report visually professional and easy to understand.
+
+---
+
+# 6. AI CONVERSATION EXPERIENCE
+
+Every assessment result should have an AI assistant attached to it.
+
+Example prompts:
+
+- Why was this course recommended?
+- What if I am not good at Mathematics?
+- Can I study this course without Physics?
+- What other courses are similar?
+- What should I learn before university?
+- Which of these tech careers has more practical work?
+- Can I transition into AI engineering from Computer Science?
+- How do I start learning this career?
+
+The AI should have access to the user's assessment responses and recommendations.
+
+It should not restart the assessment unnecessarily.
+
+Use the assessment data to maintain continuity.
+
+Clearly distinguish:
+- Verified facts.
+- Reasoned recommendations.
+- General guidance.
+- Information requiring official confirmation.
+
+---
+
+# 7. DATA SOURCES AND EVIDENCE
+
+The credibility of Pathfinder AI depends on reliable information.
+
+Create a structured source-management system.
+
+### Academic Sources
+
+Prioritise:
+
+- JAMB official publications and IBASS.
+- Official university admission portals.
+- Official programme/course catalogues.
+- Relevant accreditation and regulatory information.
+- Official scholarship information.
+
+### Career Sources
+
+Use credible sources such as:
+
+- O*NET occupational information.
+- National Bureau of Statistics publications where relevant.
+- National skills and employment reports.
+- Credible industry skills research.
+- Official professional certification bodies.
+- Verified job-market information.
+
+### Assessment Frameworks
+
+Use:
+
+- Holland RIASEC for vocational interests.
+- Ikigai for personal reflection.
+- Structured academic strengths and subject compatibility.
+- Scenario-based skills exploration.
+- Work-style and motivation questions.
+
+Do not reproduce proprietary or copyrighted psychometric assessment instruments without permission.
+
+### Source Management
+
+Every factual recommendation that depends on external information should be traceable.
+
+Store:
+
+- Source title.
+- Publisher.
+- URL.
+- Relevant information.
+- Last verified date.
+- Applicable country or institution.
+- Verification status.
+
+Do not invent citations or claim to have checked a source that was not retrieved.
+
+Where live data retrieval is unavailable, disclose that the information needs verification.
+
+---
+
+# 8. ADMIN DASHBOARD AND CMS INTEGRATION
+
+Extend the existing portfolio administration system rather than introducing an unrelated admin platform.
+
+Create a Pathfinder AI management area.
+
+### Admin Sections
+
+**A. Career Database**
+- Add, edit and remove career paths.
+- Categorise career paths.
+- Add descriptions.
+- Define required skills.
+- Add learning resources.
+- Add related career paths.
+
+**B. Academic Course Database**
+- Add and edit university courses.
+- Categorise courses.
+- Add subject requirements.
+- Add related courses.
+- Add career opportunities.
+- Add institution-specific information.
+
+**C. Assessment Management**
+- Create questions.
+- Edit questions.
+- Define answer options.
+- Configure scoring rules.
+- Categorise questions.
+- Define assessment dimensions.
+- Enable or disable questions.
+- Configure conditional follow-up questions.
+
+**D. Knowledge Base**
+- Upload reference documents.
+- Add source URLs.
+- Update guidance content.
+- Manage knowledge categories.
+- Track verification dates.
+- Mark sources as current, outdated or requiring review.
+
+**E. Learning Resources**
+- Add courses.
+- Add documentation.
+- Add videos.
+- Add learning platforms.
+- Categorise resources by career and skill level.
+
+**F. Analytics**
+Track:
+- Total assessments.
+- Academic versus technology pathway usage.
+- Assessment completion rate.
+- Most recommended courses.
+- Most recommended technology careers.
+- Common user interests.
+- Frequently asked questions.
+- Report downloads.
+- User feedback.
+- Recommendation satisfaction.
+
+Protect users' personal assessment data and do not expose individual answers in public analytics.
+
+---
+
+# 9. DATABASE AND TECHNICAL ARCHITECTURE
+
+Inspect the existing portfolio's architecture before making changes.
+
+Reuse the current framework, database, authentication and API patterns wherever possible.
+
+Do not rebuild existing working infrastructure unnecessarily.
+
+Suggested logical entities:
+
+- PathfinderUser.
+- AssessmentSession.
+- AssessmentQuestion.
+- AssessmentResponse.
+- AssessmentDimension.
+- CareerPath.
+- AcademicCourse.
+- Institution.
+- AdmissionRequirement.
+- Recommendation.
+- RecommendationEvidence.
+- LearningResource.
+- KnowledgeSource.
+- UserRoadmap.
+- AssessmentFeedback.
+
+Use appropriate relational structures and maintain referential integrity.
+
+### Important Engineering Requirements
+
+- Keep AI API keys on the server.
+- Validate all inputs.
+- Apply rate limits.
+- Prevent prompt injection.
+- Restrict AI access to approved knowledge sources.
+- Avoid exposing private admin data.
+- Use role-based access control.
+- Protect uploaded documents.
+- Implement error handling and logging.
+- Avoid storing unnecessary personal information.
+- Allow users to delete their assessment data.
+- Follow applicable privacy requirements, including Nigeria's data-protection framework.
+
+If guest usage is supported, provide a way to save or recover results without requiring unnecessary registration.
+
+---
+
+# 10. UI/UX AND MOTION DESIGN
+
+The quality of the experience is important.
+
+Pathfinder AI should feel like a premium, carefully designed guidance product.
+
+### Landing Page
+
+Create an immersive hero section with:
+
+Headline:
+
+**You don't have to figure out your future alone.**
+
+Supporting text:
+
+Explore your interests, understand your strengths and discover educational and career pathways that make sense for you.
+
+Two large pathway cards:
+
+1. Choose My University Course.
+2. Discover My Tech Career.
+
+Include a simple three-step explanation:
+
+- Tell us about yourself.
+- Explore your strengths and interests.
+- Receive personalised recommendations.
+
+### Assessment Interface
+
+Use a layered, guided interface.
+
+Requirements:
+
+- One main question per screen where appropriate.
+- Clear progress indicator.
+- Well-designed answer cards.
+- Accessible selection controls.
+- Smooth transitions.
+- Back and continue controls.
+- Autosave.
+- Mobile-first layout.
+
+Avoid presenting a huge form with dozens of questions on one screen.
+
+### Results Interface
+
+Use:
+
+- Clear recommendation hierarchy.
+- Interactive comparison.
+- Evidence sections.
+- Visual skill and interest breakdowns.
+- Roadmap timelines.
+- Expandable details.
+- Downloadable reports.
+
+### Motion Design
+
+Introduce purposeful animations:
+
+- Smooth pathway selection.
+- Progress transitions.
+- Animated result reveals.
+- Subtle gradient backgrounds.
+- Interactive recommendation cards.
+- Timeline animations.
+- Elegant loading and processing states.
+
+Respect reduced-motion settings.
+
+Do not sacrifice usability or performance for visual effects.
+
+### Responsive Design
+
+Test carefully on:
+
+- Mobile phones.
+- Tablets.
+- Laptops.
+- Large desktop screens.
+
+Ensure Nigerian users on lower-end devices and slower networks can still use the product comfortably.
+
+---
+
+# 11. TRUST, ETHICS AND SAFETY
+
+Pathfinder AI provides guidance, not definitive life decisions.
+
+The product must never:
+
+- Guarantee admission.
+- Guarantee employment.
+- Guarantee income.
+- Tell users they are incapable of pursuing a field.
+- Present AI-generated recommendations as professional psychological diagnoses.
+- Fabricate admission requirements.
+- Invent labour-market statistics.
+- Recommend a course solely because it is popular.
+- Treat a student's current grades as a permanent measure of potential.
+
+Display a clear disclaimer:
+
+"Pathfinder AI provides educational and career guidance based on the information you share and the sources available. Its recommendations are intended to support your decision-making, not replace official admission guidance, professional career counselling or your own judgement. Always verify admission requirements with the relevant institution."
+
+For minors:
+- Minimise personal data collection.
+- Do not request unnecessary sensitive details.
+- Provide age-appropriate language.
+- Apply suitable privacy and safeguarding measures.
+
+---
+
+# 12. DEVELOPMENT PHASES
+
+Do not attempt to implement every feature at once.
+
+### PHASE 1 — FOUNDATION
+
+- Inspect existing portfolio architecture.
+- Add Pathfinder AI navigation and landing page.
+- Create separate academic and technology pathways.
+- Build assessment interfaces.
+- Implement question and response storage.
+- Establish the initial structured career and course database.
+
+### PHASE 2 — ASSESSMENT ENGINE
+
+- Implement RIASEC-inspired interest assessment.
+- Implement Ikigai reflection.
+- Add academic strengths and subject compatibility.
+- Add technology skills and work-style assessment.
+- Develop transparent recommendation scoring.
+- Generate personalised recommendations.
+
+### PHASE 3 — AI GUIDANCE
+
+- Connect assessment results to the AI assistant.
+- Implement grounded explanations.
+- Add contextual follow-up questions.
+- Connect recommendations to approved knowledge sources.
+- Add learning roadmap generation.
+
+### PHASE 4 — RESULTS AND REPORTS
+
+- Develop the results dashboard.
+- Add comparison functionality.
+- Add personalised action plans.
+- Generate PDF reports.
+- Add user feedback.
+
+### PHASE 5 — ADMIN AND KNOWLEDGE MANAGEMENT
+
+- Build admin management sections.
+- Add course and career management.
+- Add assessment-question management.
+- Add knowledge-source management.
+- Add analytics.
+
+### PHASE 6 — TESTING AND REFINEMENT
+
+- Test both pathways independently.
+- Test different student profiles.
+- Test contradictory responses.
+- Test missing information.
+- Verify official admission requirements.
+- Test AI hallucination resistance.
+- Test mobile responsiveness.
+- Test accessibility.
+- Test performance.
+- Test privacy and security.
+
+---
+
+# 13. ACCEPTANCE CRITERIA
+
+The implementation is only complete when:
+
+1. Pathfinder AI is accessible from the existing portfolio.
+2. The academic and technology pathways work independently.
+3. Users can complete their assessments.
+4. Assessment responses are saved correctly.
+5. Recommendations are generated from structured scoring logic.
+6. AI explanations are grounded in the user's actual responses and approved sources.
+7. Users can compare recommendations.
+8. Users can generate personalised roadmaps.
+9. Users can download reports.
+10. Admins can manage questions, courses, careers and sources.
+11. The system works on mobile and desktop.
+12. Existing portfolio features continue working.
+13. Private user data is appropriately protected.
+14. Unsupported or unverified claims are clearly identified.
+
+---
+
+# 14. IMPLEMENTATION INSTRUCTIONS TO GOOGLE AI STUDIO
+
+Before implementation:
+
+1. Inspect the complete existing portfolio project.
+2. Understand its architecture, routing, design system, database and admin dashboard.
+3. Identify the existing AI assistant and determine whether its infrastructure can be reused.
+4. Identify reusable components.
+5. Prepare an implementation plan that preserves existing functionality.
+
+Then implement Pathfinder AI as an integrated product.
+
+Do not stop after producing a PRD summary, architecture proposal or visual mockup.
+
+Build the actual interfaces, functional assessment journeys, data structures, recommendation logic, AI integration and administrative capabilities in phases.
+
+Do not replace working features with placeholders.
+
+Do not fabricate data or external source verification.
+
+Where a data integration is unavailable, build a transparent source-management mechanism and clearly identify the integration required.
+
+Prioritise a working, credible Phase 1 before expanding into advanced functionality.
+
+**The final product should make Pathfinder AI feel like a valuable standalone guidance experience living naturally inside the David Okereke portfolio.**

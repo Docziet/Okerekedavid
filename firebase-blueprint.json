@@ -1,0 +1,342 @@
+{
+  "entities": {
+    "PortfolioProject": {
+      "title": "PortfolioProject",
+      "description": "A live product, under-development build, business infrastructure evolution, or UX/UI prototype case study.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "portfolioSection": {
+          "type": "string",
+          "enum": ["live", "under-development", "business-infra", "ux-prototype", "concept"]
+        },
+        "category": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": {
+          "type": "string",
+          "enum": ["Live", "In Development", "Prototype", "Research Completed", "Concept"]
+        },
+        "publishState": { "type": "string", "enum": ["published", "draft"] },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" },
+        "year": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "maxLength": 200 },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "liveUrl": { "type": "string", "maxLength": 500 },
+        "secondaryUrl": { "type": "string", "maxLength": 500 },
+        "prototypeUrl": { "type": "string", "maxLength": 500 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "repoUrl": { "type": "string", "maxLength": 500 },
+        "layoutStyle": {
+          "type": "string",
+          "enum": ["hero-split", "laptop-mobile", "before-after", "editorial-gallery"]
+        },
+        "technologies": { "type": "array" },
+        "gallery": { "type": "array" },
+        "caseStudy": { "type": "object" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "portfolioSection",
+        "category",
+        "status",
+        "publishState",
+        "featured",
+        "summary",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ResearchItem": {
+      "title": "ResearchItem",
+      "description": "An academic research project, thesis, or term paper with optional Google Drive document URL, authorship metadata, and privacy flag.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "classification": { "type": "string", "maxLength": 160 },
+        "academicInstitution": { "type": "string", "maxLength": 200 },
+        "department": { "type": "string", "maxLength": 200 },
+        "qualification": { "type": "string", "maxLength": 180 },
+        "courseCode": { "type": "string", "maxLength": 40 },
+        "authors": { "type": "string", "maxLength": 300 },
+        "supervisor": { "type": "string", "maxLength": 200 },
+        "lecturer": { "type": "string", "maxLength": 200 },
+        "myContribution": { "type": "string", "maxLength": 800 },
+        "completionDate": { "type": "string", "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["Research Completed", "In Progress", "Awaiting Publication", "Draft"]
+        },
+        "publishState": { "type": "string", "enum": ["published", "draft"] },
+        "isPrivate": { "type": "boolean" },
+        "verificationTier": { "type": "string", "maxLength": 80 },
+        "abstract": { "type": "string", "maxLength": 4000 },
+        "plainSummary": { "type": "string", "maxLength": 1500 },
+        "researchProblem": { "type": "string", "maxLength": 2000 },
+        "objectives": { "type": "array" },
+        "methodology": { "type": "string", "maxLength": 2500 },
+        "tools": { "type": "array" },
+        "keyFindings": { "type": "array" },
+        "contribution": { "type": "string", "maxLength": 2000 },
+        "driveUrl": { "type": "string", "maxLength": 500 },
+        "missingFlag": { "type": "string", "maxLength": 300 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "category",
+        "status",
+        "publishState",
+        "isPrivate",
+        "plainSummary",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortfolioCertification": {
+      "title": "PortfolioCertification",
+      "description": "A verified training certificate with optional uploaded certificate image scan, credential link, and publish state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "issuer": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "year": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["Completed", "In Progress"] },
+        "domain": {
+          "type": "string",
+          "enum": ["AI & Data", "Design & Product", "Software & Web", "Systems & Security"]
+        },
+        "publishState": { "type": "string", "enum": ["published", "draft"] },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "credentialUrl": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 800 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "issuer",
+        "status",
+        "domain",
+        "publishState",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortfolioProfile": {
+      "title": "PortfolioProfile",
+      "description": "Editable public profile headline, biography, career positioning, contact info, quotes, metrics, and section visibility settings.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "shortName": { "type": "string", "maxLength": 100 },
+        "tagline": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "subheadline": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "bioPrimary": { "type": "string", "maxLength": 2500 },
+        "bioSecondary": { "type": "string", "maxLength": 2500 },
+        "location": { "type": "string", "maxLength": 160 },
+        "availability": { "type": "string", "maxLength": 400 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 60 },
+        "secondaryPhone": { "type": "string", "maxLength": 60 },
+        "aboutFigureCaption": { "type": "string", "maxLength": 300 },
+        "aboutPositioningNote": { "type": "string", "maxLength": 1200 },
+        "portraitImages": { "type": "array" },
+        "portraitTransitionSeconds": { "type": "number" },
+        "links": { "type": "object" },
+        "verifiedMetrics": { "type": "array" },
+        "careerTracks": { "type": "array" },
+        "faithQuotes": { "type": "object" },
+        "sectionVisibility": { "type": "object" },
+        "emailjsConfig": { "type": "object" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "tagline", "subheadline", "authorUid", "updatedAt"]
+    },
+    "PortfolioInsight": {
+      "title": "PortfolioInsight",
+      "description": "Draft or published insight article, LinkedIn post draft, project update, or AI onboarding summary.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "kind": { "type": "string", "enum": ["Article", "Project Update", "LinkedIn Draft", "AI Review"] },
+        "publishState": { "type": "string", "enum": ["published", "draft"] },
+        "summary": { "type": "string", "maxLength": 600 },
+        "body": { "type": "string", "maxLength": 8000 },
+        "tags": { "type": "array" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "kind", "publishState", "body", "authorUid", "createdAt", "updatedAt"]
+    },
+    "PortfolioEntry": {
+      "title": "PortfolioEntry",
+      "description": "Dynamic editable portfolio records for experiences, skill groups, education, achievements, testimonials, compact projects, roadmap milestones, and verification audit entries.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": {
+          "type": "string",
+          "enum": ["experience", "skill_group", "education", "achievement", "testimonial", "compact_project", "roadmap", "audit", "leadership_impact"]
+        },
+        "order": { "type": "number" },
+        "publishState": { "type": "string", "enum": ["published", "draft"] },
+        "data": { "type": "object" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "kind", "order", "publishState", "data", "authorUid", "createdAt", "updatedAt"]
+    },
+    "PortfolioTombstone": {
+      "title": "PortfolioTombstone",
+      "description": "Marks a deleted built-in portfolio item so deletions persist across sessions and can be restored from Trash.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityKind": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "active": { "type": "boolean" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "entityKind", "targetId", "active", "authorUid", "createdAt"]
+    },
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Verified portfolio owner admin registry document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact form inquiry stored for the portfolio administrator with optional EmailJS delivery diagnostics and status tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderEmail": { "type": "string", "minLength": 3, "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+        "subject": { "type": "string", "maxLength": 180 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["new", "read", "replied", "archived"] },
+        "emailForwardStatus": { "type": "string", "enum": ["sent", "failed", "skipped"] },
+        "emailForwardError": { "type": "string", "maxLength": 300 },
+        "adminNotes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "senderName",
+        "senderEmail",
+        "message",
+        "status",
+        "emailForwardStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PathfinderCatalog": {
+      "title": "PathfinderCatalog",
+      "description": "CMS-managed Academic Courses, Tech Career Paths, Assessment Questions, Knowledge Sources, and Learning Resources for Pathfinder AI.",
+      "type": "object",
+      "properties": {
+        "courses": { "type": "array" },
+        "careers": { "type": "array" },
+        "questions": { "type": "array" },
+        "knowledgeSources": { "type": "array" },
+        "learningResources": { "type": "array" },
+        "authorUid": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["courses", "careers", "questions", "knowledgeSources", "learningResources", "authorUid", "updatedAt"]
+    },
+    "PathfinderEvent": {
+      "title": "PathfinderEvent",
+      "description": "Privacy-safe aggregated usage and feedback counters without user PII or raw student responses.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "pathway": { "type": "string", "enum": ["academic", "technology"] },
+        "eventType": { "type": "string", "enum": ["started", "completed", "report_exported", "feedback"] },
+        "recommendedIds": { "type": "array" },
+        "topDomain": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "pathway", "eventType", "recommendedIds", "topDomain", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/portfolio_projects/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioProject" },
+      "description": "Stores live products, under-development apps, infrastructure evolution, and UX/UI prototype case studies."
+    },
+    "/research_items/{researchId}": {
+      "schema": { "$ref": "#/entities/ResearchItem" },
+      "description": "Stores academic research projects and publications with optional Google Drive links and privacy controls."
+    },
+    "/portfolio_certifications/{certId}": {
+      "schema": { "$ref": "#/entities/PortfolioCertification" },
+      "description": "Stores verified training certifications with uploaded certificate images and status."
+    },
+    "/portfolio_profile/{profileId}": {
+      "schema": { "$ref": "#/entities/PortfolioProfile" },
+      "description": "Stores editable portfolio biography, tagline, contact details, metrics, career tracks, quotes, and section visibility."
+    },
+    "/ai_insights/{insightId}": {
+      "schema": { "$ref": "#/entities/PortfolioInsight" },
+      "description": "Stores draft and published insights, project announcements, and LinkedIn post drafts."
+    },
+    "/portfolio_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/PortfolioEntry" },
+      "description": "Stores editable experience, skill group, education, achievement, testimonial, compact initiative, roadmap, and audit items."
+    },
+    "/portfolio_tombstones/{tombstoneId}": {
+      "schema": { "$ref": "#/entities/PortfolioTombstone" },
+      "description": "Tracks deleted built-in items so deletions remain persistent and recoverable."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminAccount" },
+      "description": "Stores verified administrator profile records."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Stores public visitor contact inquiries for private review and reply in David's Workspace."
+    },
+    "/pathfinder_config/{configId}": {
+      "schema": { "$ref": "#/entities/PathfinderCatalog" },
+      "description": "Stores admin-curated Pathfinder AI courses, tech careers, assessment questions, approved sources, and learning resources."
+    },
+    "/pathfinder_events/{eventId}": {
+      "schema": { "$ref": "#/entities/PathfinderEvent" },
+      "description": "Stores privacy-safe aggregated completion and feedback metrics for Pathfinder AI analytics."
+    }
+  }
+}
