@@ -5,7 +5,11 @@ import {
   createDuplicateProjectDraft,
   filterLeadershipEntries,
   filterProjectsList,
+  filterRetiredCompactProjects,
   formatAnimatedMetricValue,
+  isPdfAssetUrl,
+  mergeCertificationsPreservingProof,
+  mergeProjectsPreservingMedia,
   parseAnimatedMetricValue,
   sortProjectsByOrder,
 } from "./portfolioHelpers";
@@ -176,4 +180,113 @@ test("parseAnimatedMetricValue and formatAnimatedMetricValue handle verified KPI
   assert.equal(p3.animatable, true);
   assert.equal(p3.target, 700);
   assert.equal(formatAnimatedMetricValue(p3, 350), "350+");
+});
+
+test("isPdfAssetUrl accurately identifies PDF URLs with queries/hashes and ignores images", () => {
+  assert.equal(isPdfAssetUrl("/assets/aistudio/Aspire-Certificate_dd977838.pdf"), true);
+  assert.equal(isPdfAssetUrl("https://cdn.example.com/Cert.PDF?download=1#page=1"), true);
+  assert.equal(isPdfAssetUrl("/assets/aistudio/AI_Fundamentals_-_datacamp_cb6ded1b.PNG"), false);
+  assert.equal(isPdfAssetUrl(""), false);
+  assert.equal(isPdfAssetUrl(null), false);
+});
+
+test("mergeProjectsPreservingMedia inherits updated bundled gallery when stale Firestore project has empty gallery", () => {
+  const def = makeProject({
+    id: "dreamfund",
+    isConceptualMockup: false,
+    gallery: [
+      {
+        id: "df-1",
+        url: "/assets/aistudio/dreamfund_51706e63.png",
+        caption: "IA Diagram",
+        altText: "IA Diagram",
+        kind: "cover",
+        isFeatured: true,
+        order: 0,
+      },
+    ],
+  });
+  const staleRemote = makeProject({
+    id: "dreamfund",
+    title: "DreamFund Edited Title",
+    isConceptualMockup: true,
+    gallery: [],
+  });
+  const merged = mergeProjectsPreservingMedia([def], [staleRemote], new Set());
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].title, "DreamFund Edited Title");
+  assert.equal(merged[0].isConceptualMockup, false);
+  assert.equal(merged[0].gallery.length, 1);
+  assert.equal(merged[0].gallery[0].url, "/assets/aistudio/dreamfund_51706e63.png");
+
+  const tombstoned = mergeProjectsPreservingMedia([def], [staleRemote], new Set(["dreamfund"]));
+  assert.equal(tombstoned.length, 0);
+});
+
+test("mergeCertificationsPreservingProof fills blank imageUrl/credentialUrl from defaults and respects tombstones", () => {
+  const defaults = [
+    {
+      id: "cpn-frontend-nsq",
+      imageUrl: "/assets/aistudio/CPN_-_frontend_414c2050.PNG",
+      credentialUrl: "https://nsq.cpn.gov.ng/verify",
+    },
+    {
+      id: "removed-cert",
+      imageUrl: "/assets/aistudio/old.png",
+      credentialUrl: "",
+    },
+  ];
+  const remote = [
+    {
+      id: "cpn-frontend-nsq",
+      imageUrl: "",
+      credentialUrl: "",
+    },
+    {
+      id: "removed-cert",
+      imageUrl: "/uploads/custom.png",
+      credentialUrl: "",
+    },
+  ];
+  const merged = mergeCertificationsPreservingProof(
+    defaults,
+    remote,
+    new Set(["removed-cert"])
+  );
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].imageUrl, "/assets/aistudio/CPN_-_frontend_414c2050.PNG");
+  assert.equal(merged[0].credentialUrl, "https://nsq.cpn.gov.ng/verify");
+});
+
+test("mergeProjectsPreservingMedia excludes retired unpictured project IDs even from remote docs", () => {
+  const active = makeProject({ id: "mentorgrid", title: "MentorGrid" });
+  const retiredDefaults = [
+    active,
+    makeProject({ id: "skillpath-ai", title: "SkillPath AI" }),
+  ];
+  const retiredRemote = [
+    makeProject({ id: "koranest", title: "KoraNest" }),
+    makeProject({ id: "brainbench-website", title: "Brainbench Website" }),
+    makeProject({ id: "airbnb-landing-redesign", title: "Airbnb Landing Page" }),
+  ];
+  const merged = mergeProjectsPreservingMedia(retiredDefaults, retiredRemote, new Set());
+  assert.deepEqual(
+    merged.map((p) => p.id),
+    ["mentorgrid"]
+  );
+});
+
+test("filterRetiredCompactProjects removes unpictured compact ventures while keeping ongoing thesis", () => {
+  const input = [
+    { id: "self-healing", title: "Self-Healing Project" },
+    { id: "ajo-thrift", title: "Ajo" },
+    { id: "ai-vendor-assistant", title: "AI Assistant for Vendors" },
+    { id: "action-ai", title: "ActionAI" },
+    { id: "davimart", title: "Davimart Provisions" },
+  ];
+  const filtered = filterRetiredCompactProjects(input);
+  assert.deepEqual(
+    filtered.map((item) => item.id),
+    ["self-healing"]
+  );
 });

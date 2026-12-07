@@ -21,7 +21,8 @@ export function sanitizeSafeImageSrc(rawUrl?: string | null): string | null {
   if (
     trimmed.startsWith("/uploads/") ||
     trimmed.startsWith("/avatars/") ||
-    trimmed.startsWith("/assets/")
+    trimmed.startsWith("/assets/") ||
+    trimmed.startsWith("/portraits/")
   ) {
     return trimmed;
   }

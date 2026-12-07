@@ -37,7 +37,14 @@ import {
   TESTIMONIALS,
   LEADERSHIP_IMPACT_ITEMS,
 } from "../data/portfolioData";
-import { sortProjectsByOrder } from "../utils/portfolioHelpers";
+import {
+  filterRetiredCompactProjects,
+  mergeCertificationsPreservingProof,
+  mergeProjectsPreservingMedia,
+  RETIRED_PROJECT_IDS,
+  sortProjectsByOrder,
+} from "../utils/portfolioHelpers";
+import { normalizePortraitImages } from "../utils/portraitHelpers";
 import type {
   AchievementItem,
   CertificationItem,
@@ -242,7 +249,7 @@ export function usePortfolioStore() {
               ...nested,
             } as unknown as ProjectCaseStudy;
           })
-          .filter((p) => p.id !== "koranest");
+          .filter((p) => !RETIRED_PROJECT_IDS.has(p.id));
         setDbProjects(items);
       },
       (err) => {
@@ -492,7 +499,7 @@ export function usePortfolioStore() {
   const allProjects = useMemo(
     () =>
       sortProjectsByOrder(
-        mergeWithTombstones(CASE_STUDIES, dbProjects, tombstoneSets.project)
+        mergeProjectsPreservingMedia(CASE_STUDIES, dbProjects, tombstoneSets.project)
       ),
     [dbProjects, tombstoneSets.project]
   );
@@ -514,7 +521,11 @@ export function usePortfolioStore() {
 
   const allCertifications = useMemo(
     () =>
-      mergeWithTombstones(CERTIFICATIONS, dbCertifications, tombstoneSets.certification),
+      mergeCertificationsPreservingProof(
+        CERTIFICATIONS,
+        dbCertifications,
+        tombstoneSets.certification
+      ),
     [dbCertifications, tombstoneSets.certification]
   );
 
@@ -613,11 +624,13 @@ export function usePortfolioStore() {
 
   const allCompactProjects = useMemo(
     () =>
-      mergeOrderedEntries<CompactProject>(
-        COMPACT_PROJECTS,
-        dbEntries,
-        "compact_project",
-        tombstoneSets.compact_project
+      filterRetiredCompactProjects(
+        mergeOrderedEntries<CompactProject>(
+          COMPACT_PROJECTS,
+          dbEntries,
+          "compact_project",
+          tombstoneSets.compact_project
+        )
       ),
     [dbEntries, tombstoneSets.compact_project]
   );
@@ -738,10 +751,10 @@ export function usePortfolioStore() {
         Array.isArray(remote.careerTracks) && remote.careerTracks.length > 0
           ? remote.careerTracks
           : DEFAULT_EDITABLE_PROFILE.careerTracks,
-      portraitImages:
-        Array.isArray(remote.portraitImages) && remote.portraitImages.length > 0
-          ? remote.portraitImages
-          : DEFAULT_EDITABLE_PROFILE.portraitImages,
+      portraitImages: normalizePortraitImages(
+        remote.portraitImages,
+        DEFAULT_EDITABLE_PROFILE.portraitImages
+      ),
       portraitTransitionSeconds:
         typeof remote.portraitTransitionSeconds === "number" &&
         remote.portraitTransitionSeconds >= 2 &&
@@ -1068,10 +1081,9 @@ export function usePortfolioStore() {
           ...DEFAULT_EDITABLE_PROFILE.emailjsConfig!,
           ...(profile.emailjsConfig || {}),
         },
-        portraitImages: (
-          profile.portraitImages ||
-          DEFAULT_EDITABLE_PROFILE.portraitImages ||
-          []
+        portraitImages: normalizePortraitImages(
+          profile.portraitImages,
+          DEFAULT_EDITABLE_PROFILE.portraitImages
         )
           .slice(0, 16)
           .map((item, idx) => ({

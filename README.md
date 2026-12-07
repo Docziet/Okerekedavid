@@ -99,7 +99,8 @@ Official repository for **Okereke David Chidozie** (`https://davidokereke.vercel
    - If moving Firebase ownership to another account: create the Firestore database in the new Firebase project, enable Google Sign-In in Authentication, replace `firebase-applet-config.json` (or set `VITE_FIREBASE_*` + `FIREBASE_API_KEY` on Vercel), and deploy `firestore.rules`.
 3. **EmailJS Direct Contact Notifications (Optional / Configured Live in Workspace):**
    - Sign into `/admin` → **Messages Inbox** → configure your EmailJS Service ID, Template ID, and Public Key so contact form submissions forward straight to `docziet@gmail.com` (every inquiry is also always persisted in Firestore `contact_messages`).
-4. **Media Uploads on Vercel Serverless:**
-   - Local Express (`server.ts`) saves uploaded files to `public/uploads/`. Because Vercel serverless functions have ephemeral filesystems, for persistent new screenshots on production either store uploaded image URLs hosted externally (e.g. Firebase Storage / Cloudinary / ImgBB / GitHub assets) or paste the image URL directly in **Hero → Personal Portraits** and **Media Manager**.
+4. **Media & Certificate Uploads on Vercel (`BLOB_READ_WRITE_TOKEN`):**
+   - Local Express (`server.ts`) writes uploaded PNG/JPEG/WebP/PDF files directly to `public/uploads/`.
+   - On Vercel serverless deployments, create a **Vercel Blob** store under your project's **Storage** tab (or set **`BLOB_READ_WRITE_TOKEN`** in **Settings → Environment Variables**) so `/admin` uploads persist automatically. Alternatively, you can paste any external `https://` image or PDF URL in **Hero → Personal Portraits**, **Media Manager**, and **Certifications**.
 5. **Verification & Analytics:**
    - Submit `https://davidokereke.vercel.app` in **Google Search Console** after deploy so `robots.txt` and OpenGraph metadata index cleanly.

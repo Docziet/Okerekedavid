@@ -246,3 +246,92 @@ export function formatAnimatedMetricValue(
   const formatted = parsed.useCommas ? rounded.toLocaleString("en-US") : String(rounded);
   return `${parsed.prefix}${formatted}${parsed.suffix}`;
 }
+
+export function isPdfAssetUrl(rawUrl?: string | null): boolean {
+  if (!rawUrl || typeof rawUrl !== "string") return false;
+  const cleaned = rawUrl.split("#")[0].split("?")[0].trim().toLowerCase();
+  return cleaned.endsWith(".pdf");
+}
+
+export const RETIRED_PROJECT_IDS = new Set<string>([
+  "koranest",
+  "skillpath-ai",
+  "brainbench-website",
+  "airbnb-landing-redesign",
+]);
+
+export const RETIRED_COMPACT_PROJECT_IDS = new Set<string>([
+  "ajo-thrift",
+  "ai-vendor-assistant",
+  "action-ai",
+  "davimart",
+]);
+
+export function filterRetiredCompactProjects<T extends { id: string }>(items: T[]): T[] {
+  return items.filter((item) => !RETIRED_COMPACT_PROJECT_IDS.has(item.id));
+}
+
+export function mergeProjectsPreservingMedia(
+  defaults: ProjectCaseStudy[],
+  remote: ProjectCaseStudy[],
+  tombstonedTargetIds: Set<string>
+): ProjectCaseStudy[] {
+  const defaultMap = new Map<string, ProjectCaseStudy>();
+  const mergedMap = new Map<string, ProjectCaseStudy>();
+
+  for (const item of defaults) {
+    if (!tombstonedTargetIds.has(item.id) && !RETIRED_PROJECT_IDS.has(item.id)) {
+      defaultMap.set(item.id, item);
+      mergedMap.set(item.id, item);
+    }
+  }
+
+  for (const item of remote) {
+    if (tombstonedTargetIds.has(item.id) || RETIRED_PROJECT_IDS.has(item.id)) continue;
+    const def = defaultMap.get(item.id);
+    if (def && (!item.gallery || item.gallery.length === 0) && def.gallery.length > 0) {
+      mergedMap.set(item.id, {
+        ...item,
+        gallery: def.gallery,
+        isConceptualMockup: def.isConceptualMockup,
+        layoutStyle: item.layoutStyle || def.layoutStyle,
+      });
+    } else {
+      mergedMap.set(item.id, item);
+    }
+  }
+
+  return Array.from(mergedMap.values());
+}
+
+export function mergeCertificationsPreservingProof<
+  T extends { id: string; imageUrl?: string; credentialUrl?: string }
+>(defaults: T[], remote: T[], tombstonedTargetIds: Set<string>): T[] {
+  const defaultMap = new Map<string, T>();
+  const mergedMap = new Map<string, T>();
+
+  for (const item of defaults) {
+    if (!tombstonedTargetIds.has(item.id)) {
+      defaultMap.set(item.id, item);
+      mergedMap.set(item.id, item);
+    }
+  }
+
+  for (const item of remote) {
+    if (tombstonedTargetIds.has(item.id)) continue;
+    const def = defaultMap.get(item.id);
+    if (def) {
+      mergedMap.set(item.id, {
+        ...item,
+        imageUrl: item.imageUrl?.trim() ? item.imageUrl : def.imageUrl,
+        credentialUrl: item.credentialUrl?.trim()
+          ? item.credentialUrl
+          : def.credentialUrl,
+      });
+    } else {
+      mergedMap.set(item.id, item);
+    }
+  }
+
+  return Array.from(mergedMap.values());
+}

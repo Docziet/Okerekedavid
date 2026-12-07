@@ -31,6 +31,10 @@ import type {
   PortfolioEntryKind,
 } from "../../types/portfolio";
 import { CARD_CLS, ConfirmDeleteButton, INPUT_CLS } from "./adminTypes";
+import {
+  uploadPortfolioMedia,
+  uploadPortfolioVideo,
+} from "../../utils/mediaUploadClient";
 
 interface LeadershipAdminTabProps {
   allLeadership: LeadershipImpactItem[];
@@ -172,17 +176,11 @@ export default function LeadershipAdminTab({
       const token = await getAdminIdToken();
       const uploadedItems: LeadershipMediaItem[] = [];
       for (const file of files) {
-        const fd = new FormData();
-        fd.append("image", file);
-        const resp = await fetch("/api/media/upload", {
-          method: "POST",
-          headers: { Authorization: `Bearer ${token}` },
-          body: fd,
+        const data = await uploadPortfolioMedia({
+          file,
+          token,
+          allowPdf: false,
         });
-        const data = (await resp.json()) as { url?: string; error?: string };
-        if (!resp.ok || !data.url) {
-          throw new Error(data.error || `Failed uploading ${file.name}`);
-        }
         uploadedItems.push({
           id: `lmedia-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           url: data.url,
@@ -258,17 +256,7 @@ export default function LeadershipAdminTab({
     try {
       setBusy(true);
       const token = await getAdminIdToken();
-      const fd = new FormData();
-      fd.append("video", file);
-      const resp = await fetch("/api/media/upload-video", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: fd,
-      });
-      const data = (await resp.json()) as { url?: string; error?: string };
-      if (!resp.ok || !data.url) {
-        throw new Error(data.error || "Video upload failed.");
-      }
+      const data = await uploadPortfolioVideo({ file, token });
       setEditing((prev) => ({ ...prev, videoUrl: data.url }));
       toast.success("Video uploaded! Click Save to publish.");
     } catch (err) {
@@ -702,7 +690,7 @@ export default function LeadershipAdminTab({
                 <input
                   type="file"
                   multiple
-                  accept="image/png,image/jpeg,image/webp,image/gif"
+                  accept="image/png,image/jpeg,image/webp,image/gif,image/avif,.png,.jpg,.jpeg,.webp,.gif,.avif"
                   className="hidden"
                   onChange={handlePhotoUpload}
                 />

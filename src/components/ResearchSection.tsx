@@ -110,7 +110,11 @@ export default function ResearchSection({
                     <span aria-hidden="true">·</span>
                     <span>{researchItems.length} Documented Studies</span>
                     <span aria-hidden="true">·</span>
-                    <span>Google Drive Evidence Linked</span>
+                    <span>
+                      {researchItems.some((r) => Boolean(sanitizeSafeHref(r.driveUrl)))
+                        ? "Google Drive Evidence Linked"
+                        : "Abstracts & Findings Verified"}
+                    </span>
                   </div>
                 </div>
 

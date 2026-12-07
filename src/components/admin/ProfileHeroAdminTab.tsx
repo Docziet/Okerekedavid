@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { ArrowDown, ArrowUp, ImagePlus, Plus, Save, Trash2, Upload } from "lucide-react";
 import { ASSETS, DEFAULT_EDITABLE_PROFILE } from "../../data/portfolioData";
 import { sanitizeSafeImageSrc } from "../../lib/urlSafety";
+import { resolveBuiltInPortraitSrc } from "../../utils/portraitHelpers";
 import type {
   CareerTrackItem,
   EditableProfileData,
@@ -11,6 +12,7 @@ import type {
   VerifiedMetricItem,
 } from "../../types/portfolio";
 import { CARD_CLS, INPUT_CLS } from "./adminTypes";
+import { uploadPortfolioMedia } from "../../utils/mediaUploadClient";
 
 interface ProfileHeroAdminTabProps {
   editableProfile: EditableProfileData;
@@ -115,17 +117,11 @@ export default function ProfileHeroAdminTab({
     try {
       setBusy(true);
       const token = await getAdminIdToken();
-      const formData = new FormData();
-      formData.append("image", file);
-      const resp = await fetch("/api/media/upload", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: formData,
+      const data = await uploadPortfolioMedia({
+        file,
+        token,
+        allowPdf: false,
       });
-      const data = (await resp.json()) as { url?: string; error?: string };
-      if (!resp.ok || !data.url) {
-        throw new Error(data.error || "Portrait upload failed.");
-      }
       const nextItem: PortfolioPortraitItem = {
         id: `portrait-${Date.now()}`,
         label:
@@ -380,7 +376,7 @@ export default function ProfileHeroAdminTab({
                 <span>Upload Photo</span>
                 <input
                   type="file"
-                  accept="image/png,image/jpeg,image/webp,image/gif"
+                  accept="image/png,image/jpeg,image/webp,image/gif,image/avif,.png,.jpg,.jpeg,.webp,.gif,.avif"
                   className="hidden"
                   onChange={handlePortraitUpload}
                 />
@@ -446,7 +442,7 @@ export default function ProfileHeroAdminTab({
               >
                 <div className="sm:col-span-2">
                   <img
-                    src={item.src}
+                    src={resolveBuiltInPortraitSrc(item.src, item.id) || item.src}
                     alt={item.label}
                     className="w-full h-20 object-cover object-top rounded-lg border border-stone-200 dark:border-zinc-800"
                   />

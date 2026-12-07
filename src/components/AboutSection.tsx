@@ -40,7 +40,7 @@ const JOURNEY_STAGES = [
     focus:
       "User research, information architecture, desktop & mobile responsive wireframing, accessibility clarity, and design-system restraint.",
     proof:
-      "Axia Africa Product Design & UX (2025), DreamFund, Brainbench Redesign, Airbnb & PiggyVest UX studies, and directly training 7 Brainbench learners in UI/UX.",
+      "Axia Africa Product Design & UX (2025), DreamFund, PiggyVest & Kuda UX studies, and directly training 7 Brainbench learners in UI/UX.",
     bridge:
       "Ensures every engineering build starts from user empathy and clear task flows rather than code-first complexity.",
   },
@@ -66,7 +66,7 @@ const JOURNEY_STAGES = [
     focus:
       "Python backend services, PostgreSQL data models, structured prompting, multi-provider LLM routing (Gemini, Groq, OpenRouter), and guardrails.",
     proof:
-      "Jambyte study analytics & AI tutoring direction, Datamesolution Finance AI categorization, SkillPath AI architecture, and Udacity/ALX ML coursework.",
+      "Jambyte study analytics & AI tutoring direction, Datamesolution Finance AI categorization, MentorGrid engineering curriculum, and DataCamp/Udacity/ALX AI coursework.",
     bridge:
       "Connects clean frontend product design directly to intelligent workflows and real data stores.",
   },

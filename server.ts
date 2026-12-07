@@ -131,23 +131,47 @@ const ALLOWED_MIME_TO_EXT: Record<string, string> = {
   "image/png": ".png",
   "image/jpeg": ".jpg",
   "image/jpg": ".jpg",
+  "image/pjpeg": ".jpg",
   "image/webp": ".webp",
   "image/gif": ".gif",
+  "image/avif": ".avif",
+  "application/pdf": ".pdf",
 };
+
+const ALLOWED_EXT_TO_EXT: Record<string, string> = {
+  ".png": ".png",
+  ".jpg": ".jpg",
+  ".jpeg": ".jpg",
+  ".jfif": ".jpg",
+  ".webp": ".webp",
+  ".gif": ".gif",
+  ".avif": ".avif",
+  ".pdf": ".pdf",
+};
+
+function resolveUploadExtension(file: Express.Multer.File): string | null {
+  const byMime = ALLOWED_MIME_TO_EXT[(file.mimetype || "").toLowerCase()];
+  if (byMime) return byMime;
+  const ext = path.extname(file.originalname || "").toLowerCase();
+  return ALLOWED_EXT_TO_EXT[ext] || null;
+}
 
 const upload = multer({
   storage: multer.diskStorage({
     destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
     filename: (_req, file, cb) => {
-      const ext = ALLOWED_MIME_TO_EXT[file.mimetype] || ".png";
+      const ext = resolveUploadExtension(file) || ".png";
       const safeId = crypto.randomBytes(8).toString("hex");
-      cb(null, `media_${Date.now()}_${safeId}${ext}`);
+      const prefix = ext === ".pdf" ? "doc" : "media";
+      cb(null, `${prefix}_${Date.now()}_${safeId}${ext}`);
     },
   }),
-  limits: { fileSize: 8 * 1024 * 1024 },
+  limits: { fileSize: 12 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
-    if (!ALLOWED_MIME_TO_EXT[file.mimetype]) {
-      return cb(new Error("Only PNG, JPEG, WebP, and GIF images are supported."));
+    if (!resolveUploadExtension(file)) {
+      return cb(
+        new Error("Only PNG, JPEG, WebP, GIF, AVIF, and PDF files are supported.")
+      );
     }
     return cb(null, true);
   },

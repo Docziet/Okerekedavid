@@ -22,6 +22,7 @@ import type {
 } from "../../types/portfolio";
 import { CARD_CLS, ConfirmDeleteButton, INPUT_CLS } from "./adminTypes";
 import StringListEditor from "./StringListEditor";
+import { uploadPortfolioMedia } from "../../utils/mediaUploadClient";
 
 type CareerSubTab =
   | "experience"
@@ -195,16 +196,12 @@ export default function CareerCredentialsAdminTab({
     try {
       setBusy(true);
       const token = await getAdminIdToken();
-      const formData = new FormData();
-      formData.append("image", file);
-      const resp = await fetch("/api/media/upload", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: formData,
+      const data = await uploadPortfolioMedia({
+        file,
+        token,
+        allowPdf: false,
       });
-      const data = (await resp.json()) as { url?: string; error?: string };
-      if (!resp.ok || !data.url) throw new Error(data.error || "Upload failed.");
-      setEditingTest((prev) => ({ ...prev, avatar: data.url! }));
+      setEditingTest((prev) => ({ ...prev, avatar: data.url }));
       toast.success("Avatar uploaded. Click Save Testimonial to persist.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Upload failed.");
@@ -1312,7 +1309,7 @@ export default function CareerCredentialsAdminTab({
                 <span>Upload Avatar</span>
                 <input
                   type="file"
-                  accept="image/png,image/jpeg,image/webp"
+                  accept="image/png,image/jpeg,image/webp,image/gif,image/avif,.png,.jpg,.jpeg,.webp,.gif,.avif"
                   className="hidden"
                   onChange={handleAvatarUpload}
                 />

@@ -143,14 +143,14 @@ export default function App() {
       if (window.location.pathname !== "/cv") {
         window.history.pushState(null, "", "/cv");
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
     if (view === "atelier") {
       if (window.location.pathname !== "/admin") {
         window.history.pushState(null, "", "/admin");
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
     if (view === "pathfinder") {
@@ -158,7 +158,7 @@ export default function App() {
       if (window.location.pathname !== "/pathfinder") {
         window.history.pushState(null, "", "/pathfinder");
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
 

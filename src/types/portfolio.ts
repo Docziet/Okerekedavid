@@ -40,7 +40,8 @@ export type VisualMockupType =
   | "ux-dreamfund"
   | "ux-brainbench"
   | "ux-airbnb"
-  | "ux-piggyvest";
+  | "ux-piggyvest"
+  | "ux-kuda";
 
 export type VerificationTier =
   | "User-Confirmed"

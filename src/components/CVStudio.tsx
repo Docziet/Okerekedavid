@@ -58,7 +58,7 @@ export default function CVStudio({
   const profileSummary =
     track === "frontend"
       ? "Computer Science graduate (4.32/5.00 CGPA, B.Tech) and M.Tech Information Technology candidate with 4+ years of digital product leadership and practical frontend instruction. Experienced in translating user-centered UI/UX designs into responsive web interfaces (HTML5, CSS3, JavaScript, React, Tailwind CSS), leading Datamesolution Technologies (13,840 users as of December 2026 alongside 1,000+ separate Google Play Store downloads), shipping Jambyte, BizMIO, and Dwellingly, serving as Learner Support & Engagement Officer across a 700+ user team at Brainbench (directly training 7 learners in UI/UX), and training 50+ aspiring developers while managing 170+ 3MTT students at Kinplus Technologies."
-      : "Computer Science graduate (4.32/5.00 CGPA) and M.Tech Information Technology candidate researching multi-agent AI systems for precision crop management in Southwestern Nigeria. Combines Python programming, LLM API experimentation (Gemini, Groq, OpenRouter), and real-world product leadership (Datamesolution Technologies, Jambyte, Datamesolution Finance, BizMIO, Dwellingly, SkillPath AI) to build grounded, user-centered software.";
+      : "Computer Science graduate (4.32/5.00 CGPA) and M.Tech Information Technology candidate researching multi-agent AI systems for precision crop management in Southwestern Nigeria and ongoing self-healing systems resilience. Combines Python programming, LLM API experimentation (Gemini, Groq, OpenRouter), and real-world product leadership (Datamesolution Technologies, Jambyte, Datamesolution Finance, BizMIO, Dwellingly, MentorGrid) to build grounded, user-centered software.";
 
   const pickProjects = (ids: string[]) =>
     ids
@@ -67,8 +67,8 @@ export default function CVStudio({
 
   const orderedProjects =
     track === "ai"
-      ? pickProjects(["jambyte", "skillpath-ai", "datamesolution-finance", "dwellingly", "datamesolution-tech"])
-      : pickProjects(["datamesolution-tech", "jambyte", "bizmio", "dwellingly", "datamesolution-finance"]);
+      ? pickProjects(["jambyte", "datamesolution-finance", "mentorgrid", "dwellingly", "datamesolution-evolution"])
+      : pickProjects(["datamesolution-evolution", "jambyte", "bizmio", "dwellingly", "datamesolution-finance"]);
 
   const handlePrintPDF = () => {
     window.print();
@@ -125,7 +125,7 @@ export default function CVStudio({
     <div className="min-h-screen bg-[#F3F1EC] dark:bg-[#090B0E] py-8 px-4 sm:px-6">
       {/* Studio Controls Toolbar (Hidden on Print) */}
       <div className="no-print max-w-[1000px] mx-auto mb-6 p-4 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
           <button
             type="button"
             onClick={onBackToPortfolio}
@@ -136,11 +136,11 @@ export default function CVStudio({
           </button>
 
           {/* Version A vs Version B Switcher */}
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center gap-1 p-1 max-w-full rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800">
             <button
               type="button"
               onClick={() => setVersion("visual")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                 version === "visual"
                   ? "bg-white dark:bg-[#1B202A] text-[#111315] dark:text-white shadow-sm"
                   : "text-[#525866] dark:text-zinc-400"
@@ -152,7 +152,7 @@ export default function CVStudio({
             <button
               type="button"
               onClick={() => setVersion("ats")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                 version === "ats"
                   ? "bg-white dark:bg-[#1B202A] text-[#111315] dark:text-white shadow-sm"
                   : "text-[#525866] dark:text-zinc-400"
@@ -164,7 +164,7 @@ export default function CVStudio({
           </div>
 
           {/* Track Switcher */}
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center gap-1 p-1 max-w-full rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800">
             <button
               type="button"
               onClick={() => setTrack("frontend")}

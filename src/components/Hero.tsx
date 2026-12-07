@@ -21,6 +21,7 @@ import {
   PROFILE,
 } from "../data/portfolioData";
 import { sanitizeSafeImageSrc } from "../lib/urlSafety";
+import { normalizePortraitImages } from "../utils/portraitHelpers";
 import type {
   EditableProfileData,
   PortfolioPortraitItem,
@@ -290,20 +291,20 @@ export default function Hero({
   const [activeTopoId, setActiveTopoId] = useState("core");
   const [bannerSlide, setBannerSlide] = useState(0);
   const [bannerPaused, setBannerPaused] = useState(false);
+  const [brokenPortraitSrcs, setBrokenPortraitSrcs] = useState<string[]>([]);
 
   const portraits = useMemo(() => {
-    const source =
-      profileData.portraitImages && profileData.portraitImages.length > 0
-        ? profileData.portraitImages
-        : DEFAULT_PORTRAITS;
-    const valid = source
-      .map((item) => ({
-        ...item,
-        src: sanitizeSafeImageSrc(item.src) || item.src,
-      }))
-      .filter((item) => Boolean(sanitizeSafeImageSrc(item.src)));
-    return valid.length > 0 ? valid : DEFAULT_PORTRAITS;
-  }, [profileData.portraitImages]);
+    const normalized = normalizePortraitImages(
+      profileData.portraitImages,
+      DEFAULT_PORTRAITS
+    );
+    const working = normalized.filter(
+      (item) =>
+        Boolean(sanitizeSafeImageSrc(item.src)) &&
+        !brokenPortraitSrcs.includes(item.src)
+    );
+    return working.length > 0 ? working : DEFAULT_PORTRAITS;
+  }, [profileData.portraitImages, brokenPortraitSrcs]);
 
   const safePortraitIdx =
     selectedPortrait >= portraits.length ? 0 : selectedPortrait;
@@ -709,6 +710,13 @@ export default function Hero({
                       src={currentPortrait.src}
                       alt={currentPortrait.caption || currentPortrait.label}
                       referrerPolicy="no-referrer"
+                      onError={() => {
+                        setBrokenPortraitSrcs((prev) =>
+                          prev.includes(currentPortrait.src)
+                            ? prev
+                            : [...prev, currentPortrait.src]
+                        );
+                      }}
                       initial={
                         shouldReduceMotion
                           ? { opacity: 1 }
@@ -762,7 +770,7 @@ export default function Hero({
                   <div className="absolute bottom-0 inset-x-0 p-5 text-white space-y-3 z-10">
                     <AnimatePresence mode="wait">
                       <motion.p
-                        key={currentPortrait.caption || currentPortrait.id}
+                        key={`${safePortraitIdx}-${currentPortrait.id || currentPortrait.src}`}
                         initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}

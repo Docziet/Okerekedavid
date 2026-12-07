@@ -32,6 +32,8 @@ import {
 } from "lucide-react";
 import type { User } from "firebase/auth";
 import { sanitizeSafeImageSrc } from "../lib/urlSafety";
+import { isPdfAssetUrl } from "../utils/portfolioHelpers";
+import { uploadPortfolioMedia } from "../utils/mediaUploadClient";
 import { DEFAULT_PATHFINDER_CATALOG } from "../data/pathfinderData";
 import type { PortfolioBackupBundle } from "../hooks/usePortfolioStore";
 import type {
@@ -489,17 +491,11 @@ export default function AdminStudio({
     try {
       setBusy(true);
       const token = await getAdminIdToken();
-      const formData = new FormData();
-      formData.append("image", file);
-      const resp = await fetch("/api/media/upload", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: formData,
+      const data = await uploadPortfolioMedia({
+        file,
+        token,
+        allowPdf: true,
       });
-      const data = (await resp.json()) as { url?: string; error?: string };
-      if (!resp.ok || !data.url) {
-        throw new Error(data.error || "Certificate upload failed.");
-      }
       setEditingCert((prev) => ({ ...prev, imageUrl: data.url }));
       toast.success("Certificate scan uploaded! Click Save Certificate to publish.");
     } catch (err) {
@@ -528,17 +524,11 @@ export default function AdminStudio({
     try {
       setBusy(true);
       const token = await getAdminIdToken();
-      const formData = new FormData();
-      formData.append("image", file);
-      const resp = await fetch("/api/media/upload", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: formData,
+      const data = await uploadPortfolioMedia({
+        file,
+        token,
+        allowPdf: false,
       });
-      const data = (await resp.json()) as { url?: string; error?: string };
-      if (!resp.ok || !data.url) {
-        throw new Error(data.error || "Upload failed.");
-      }
       setPendingUploadUrl(data.url);
       setImageAnalysis(null);
       setNewMediaCaption(
@@ -1135,7 +1125,7 @@ export default function AdminStudio({
                       <span>Upload Screenshot File</span>
                       <input
                         type="file"
-                        accept="image/png,image/jpeg,image/webp,image/gif"
+                        accept="image/png,image/jpeg,image/webp,image/gif,image/avif,.png,.jpg,.jpeg,.webp,.gif,.avif"
                         className="hidden"
                         onChange={handleFileUpload}
                       />
@@ -1737,10 +1727,10 @@ export default function AdminStudio({
                     <div className="flex flex-wrap items-center gap-3">
                       <label className="inline-flex items-center gap-2 px-4 py-2 font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg cursor-pointer">
                         <Upload className="w-3.5 h-3.5" />
-                        <span>Upload Certificate Image</span>
+                        <span>Upload Certificate (Image or PDF)</span>
                         <input
                           type="file"
-                          accept="image/png,image/jpeg,image/webp"
+                          accept="image/png,image/jpeg,image/webp,image/gif,image/avif,application/pdf,.png,.jpg,.jpeg,.webp,.gif,.avif,.pdf"
                           className="hidden"
                           onChange={handleCertImageUpload}
                         />
@@ -1751,7 +1741,7 @@ export default function AdminStudio({
                         onChange={(e) =>
                           setEditingCert({ ...editingCert, imageUrl: e.target.value })
                         }
-                        placeholder="/uploads/... or https://..."
+                        placeholder="/uploads/... or /assets/... or https://..."
                         className="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A]"
                       />
                       {editingCert.imageUrl && (
@@ -1762,19 +1752,42 @@ export default function AdminStudio({
                           }
                           className="px-3 py-2 text-red-600 border border-red-200 dark:border-red-900/50 rounded-lg cursor-pointer"
                         >
-                          Remove Image
+                          Remove File
                         </button>
                       )}
                     </div>
-                    {sanitizeSafeImageSrc(editingCert.imageUrl) && (
-                      <div className="rounded-lg overflow-hidden border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] max-w-md">
-                        <img
-                          src={sanitizeSafeImageSrc(editingCert.imageUrl) || ""}
-                          alt={editingCert.title || "Certificate preview"}
-                          className="w-full aspect-[16/10] object-cover"
-                        />
-                      </div>
-                    )}
+                    {sanitizeSafeImageSrc(editingCert.imageUrl) &&
+                      (isPdfAssetUrl(editingCert.imageUrl) ? (
+                        <div className="rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] p-4 max-w-md flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <FileText className="w-5 h-5 text-[#1D4ED8] shrink-0" />
+                            <div className="min-w-0">
+                              <div className="font-semibold text-[#111315] dark:text-white truncate">
+                                PDF Certificate Attached
+                              </div>
+                              <div className="text-[11px] text-[#525866] dark:text-zinc-400 truncate">
+                                {editingCert.imageUrl}
+                              </div>
+                            </div>
+                          </div>
+                          <a
+                            href={sanitizeSafeImageSrc(editingCert.imageUrl) || "#"}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-2.5 py-1 text-[11px] font-semibold text-[#1D4ED8] border border-blue-200 rounded-md shrink-0"
+                          >
+                            Open PDF
+                          </a>
+                        </div>
+                      ) : (
+                        <div className="rounded-lg overflow-hidden border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#11141A] max-w-md">
+                          <img
+                            src={sanitizeSafeImageSrc(editingCert.imageUrl) || ""}
+                            alt={editingCert.title || "Certificate preview"}
+                            className="w-full aspect-[16/10] object-cover"
+                          />
+                        </div>
+                      ))}
                   </div>
                 </div>
               </div>

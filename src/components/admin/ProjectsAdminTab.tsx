@@ -28,6 +28,7 @@ import type {
 import CaseStudyModal from "../CaseStudyModal";
 import { CARD_CLS, ConfirmDeleteButton, INPUT_CLS } from "./adminTypes";
 import StringListEditor from "./StringListEditor";
+import { uploadPortfolioVideo } from "../../utils/mediaUploadClient";
 
 export const emptyNewProject = (): ProjectCaseStudy => ({
   id: `project-${Date.now()}`,
@@ -47,7 +48,7 @@ export const emptyNewProject = (): ProjectCaseStudy => ({
   prototypeUrl: "",
   videoUrl: "",
   repoUrl: "",
-  mockupType: "skillpath",
+  mockupType: "jambyte",
   isConceptualMockup: true,
   layoutStyle: "hero-split",
   gallery: [],
@@ -241,17 +242,7 @@ export default function ProjectsAdminTab({
     try {
       setBusy(true);
       const token = await getAdminIdToken();
-      const fd = new FormData();
-      fd.append("video", file);
-      const resp = await fetch("/api/media/upload-video", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: fd,
-      });
-      const data = (await resp.json()) as { url?: string; error?: string };
-      if (!resp.ok || !data.url) {
-        throw new Error(data.error || "Video upload failed.");
-      }
+      const data = await uploadPortfolioVideo({ file, token });
       setEditingProject((prev) => ({ ...prev, videoUrl: data.url }));
       toast.success("Walkthrough video uploaded! Click Save Project to store.");
     } catch (err) {
@@ -784,12 +775,9 @@ export default function ProjectsAdminTab({
                       <option value="bizmio">BizMIO</option>
                       <option value="dwellingly">Dwellingly</option>
                       <option value="mentorgrid">MentorGrid</option>
-                      <option value="skillpath">SkillPath</option>
-                      <option value="actionai">ActionAI</option>
                       <option value="ux-dreamfund">UX DreamFund</option>
-                      <option value="ux-brainbench">UX Brainbench</option>
-                      <option value="ux-airbnb">UX Airbnb</option>
                       <option value="ux-piggyvest">UX PiggyVest</option>
+                      <option value="ux-kuda">UX Kuda</option>
                     </select>
                   </label>
 

@@ -376,12 +376,14 @@ export default function ProjectMockup({ type, compact = false }: ProjectMockupPr
                 </div>
                 <p className="text-[#475569] dark:text-slate-300 leading-relaxed">
                   {type === "ux-dreamfund"
-                    ? "Goal-based FinTech savings onboarding & milestone dashboard study."
+                    ? "Student & cause crowdfunding FigJam IA, approval flows & journey mapping."
                     : type === "ux-brainbench"
                       ? "Training tracks & CBT readiness web architecture prototype."
                       : type === "ux-airbnb"
                         ? "Destination search prominence & editorial listing hierarchy exercise."
-                        : "Unofficial FinTech hero & conversion hierarchy exploration."}
+                        : type === "ux-kuda"
+                          ? "Unofficial Kuda banking hero & navigation redesign exploration."
+                          : "Unofficial FinTech hero & conversion hierarchy exploration."}
                 </p>
               </div>
               {/* Mobile Artboard */}
